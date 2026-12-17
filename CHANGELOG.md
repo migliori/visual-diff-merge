@@ -5,6 +5,15 @@ All notable changes to the "visual-diff-merge" library will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] — 2026-12-17
+
+### Changed
+- **Lighter Composer package** (about 3.6 MB instead of 12.6 MB): source maps, documentation, icons, JavaScript/SCSS sources and build tools are no longer included in the archive. `api/`, `php/`, `diff-viewer/` and the compiled `dist/` JavaScript and CSS files are still shipped, and everything remains available in the Git repository.
+
+### Fixed
+- **`php` requirement in `composer.json`**: now `^7.4 || ^8.0` instead of `>=7.2 || ^8.0`. The `league/mime-type-detection` dependency already required PHP 7.4, so the package could never be installed on PHP 7.2 or 7.3.
+- SCSS source maps now use relative paths.
+
 ## [1.0.2] — 2026-09-30
 
 ### Fixed
