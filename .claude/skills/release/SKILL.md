@@ -33,13 +33,15 @@ Choix du numéro :
 
 - correction seule : dernier chiffre (1.0.2 → 1.0.3) ;
 - nouveauté sans casse : chiffre du milieu (1.0.2 → 1.1.0) ;
-- élément ci-dessus retiré, renommé ou déplacé, ou version minimale de PHP relevée : préviens Gilles, c'est une version 2.0.0, que PHP CRUD Generator ne prendra pas tout seul.
+- élément ci-dessus retiré, renommé ou déplacé, ou version de PHP réellement utilisable aujourd'hui abandonnée : préviens Gilles, c'est une version 2.0.0, que PHP CRUD Generator ne prendra pas tout seul. Annoncer PHP 7.4 au lieu de 7.2 n'en fait pas partie : les dépendances empêchent déjà l'installation en dessous de 7.4.
 
 ## 1. Contrôler le point de départ
 
     node scripts/check-release.js X.Y.Z --etape=preparation
 
 Le script ne modifie rien dans le projet et s'arrête au premier échec. Avec `--tout`, il liste tous les échecs. Compte environ deux minutes.
+
+Des enregistrements pas encore envoyés sur GitHub sont seulement signalés : ils partiront à l'étape 3. Si des fichiers ne sont pas enregistrés, montre-les à Gilles et demande-lui quoi en faire.
 
 Montre ensuite à Gilles les changements depuis le dernier tag (`git log` et `git diff --stat`). S'il n'y a que de la documentation, demande-lui si une publication est utile.
 
@@ -58,7 +60,7 @@ Montre ensuite à Gilles les changements depuis le dernier tag (`git log` et `gi
 
        node scripts/check-release.js X.Y.Z --etape=envoi
 
-2. Si `src/`, `dist/` ou `diff-viewer/` a changé, fais un **essai dans le navigateur** : le script ne teste pas l'affichage ni les clics. Démarre `php -S 127.0.0.1:8123 -t .` à la racine, ouvre `http://127.0.0.1:8123/diff-viewer/file-browser.php`, puis vérifie :
+2. Si `src/`, `dist/` ou `diff-viewer/` a changé, fais un **essai dans le navigateur** : le script ne teste pas l'affichage ni les clics. Si tu n'as pas d'outil pour piloter un navigateur, démarre quand même le serveur, donne l'adresse et la liste ci-dessous à Gilles, et attends son résultat. Ne déclare jamais cet essai réussi sans l'avoir fait ou sans sa réponse. Démarre `php -S 127.0.0.1:8123 -t .` à la racine, ouvre `http://127.0.0.1:8123/diff-viewer/file-browser.php`, puis vérifie :
    - la comparaison de deux fichiers s'affiche ;
    - on peut choisir un côté pour chaque différence ;
    - le menu de destination de la fusion est rempli et modifiable (il était vide avant la v1.0.2) ;
@@ -92,14 +94,14 @@ Montre ensuite à Gilles les changements depuis le dernier tag (`git log` et `gi
 
 Site : https://visual-diff-merge.miglisoft.com/
 
-1. **Demande à Gilles de lancer** le profil SyncBackPro « Visual Diff Merge FTP », et de regarder la liste des fichiers avant de valider. Ne le lance pas toi-même. Attends sa confirmation.
+1. **Demande à Gilles de lancer** le profil SyncBackPro « Visual Diff Merge FTP », et de regarder la liste des fichiers avant de valider : elle ne doit contenir ni `.git`, ni `.vscode`, ni `.claude`, ni `.serena`, ni `private`, ni `node_modules`. Ne le lance pas toi-même. Attends sa confirmation.
 2. **Mode démonstration, à vérifier en premier** : la réponse doit contenir `"simulated":true`. Sinon, les visiteurs peuvent modifier des fichiers du serveur : préviens Gilles tout de suite.
 
        curl -s -X POST -d '' https://visual-diff-merge.miglisoft.com/api/ajax-diff-merge.php
 
 3. **Version en ligne** : les quatre fichiers `dist/` de la liste doivent être identiques à ceux du tag.
 4. **Pages** : `/`, `/diff-viewer/`, `/diff-viewer/file-browser.php`, `/diff-viewer/file-upload.html`, `/diff-viewer/text-compare.html`, `/diff-viewer/url-compare.html` et `/docs/` répondent avec le code 200.
-5. **Essai dans le navigateur** : les mêmes vérifications qu'à l'étape 3, plus une fusion, qui doit annoncer qu'elle est simulée, et une comparaison de deux textes.
+5. **Essai dans le navigateur**, par toi ou par Gilles : les mêmes vérifications qu'à l'étape 3, plus une fusion, qui doit annoncer qu'elle est simulée, et une comparaison de deux textes.
 
 Un problème sur le site ne remet pas en cause le tag : corrige l'envoi, ou prépare une nouvelle version si le code est en cause.
 

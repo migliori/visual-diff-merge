@@ -314,7 +314,7 @@ function buildChecks (options, tmp, note) {
         fail('GitHub contient des changements absents de ce commit (ou ce commit est plus ancien que main)');
       }
       const count = git(['rev-list', '--count', `${remote}..${commit}`]);
-      if (etape !== 'envoi') {
+      if (etape === 'tag') {
         fail(`${count} enregistrement(s) pas encore envoyé(s) sur GitHub`);
       }
       note(`${count} enregistrement(s) à envoyer sur GitHub, normal à cette étape`);
