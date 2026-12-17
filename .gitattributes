@@ -1,0 +1,33 @@
+# Files left out of the Composer package (the zip archive built by GitHub).
+# They all stay in the repository. Never exclude api/, php/ or the compiled
+# dist/*.js and dist/css/*.css files: host applications load them.
+
+# Source maps
+*.map                   export-ignore
+
+# Documentation and images
+/docs                   export-ignore
+/TODO.md                export-ignore
+/favicon*               export-ignore
+/apple-touch-icon.png   export-ignore
+/web-app-manifest-*.png export-ignore
+/site.webmanifest       export-ignore
+
+# JavaScript and SCSS sources, build tools
+/src                    export-ignore
+/scss-shared            export-ignore
+/scripts                export-ignore
+/.babelrc               export-ignore
+/.eslintrc.js           export-ignore
+/eslint.config.js       export-ignore
+/postcss.config.js      export-ignore
+/webpack.config.js      export-ignore
+/package.json           export-ignore
+/package-lock.json      export-ignore
+
+# Repository files
+/.claude                export-ignore
+/.gitattributes         export-ignore
+/.gitignore             export-ignore
+/diff-files@1.0.0       export-ignore
+/npm                    export-ignore
