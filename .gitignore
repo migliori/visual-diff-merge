@@ -6,7 +6,6 @@ composer.lock
 /node_modules/
 npm-debug.log
 yarn-error.log
-package-lock.json
 yarn.lock
 
 # Environment files
@@ -44,3 +43,7 @@ demo-enabler.php
 
 .htaccess
 robots.txt
+
+# Local tool settings
+.serena/
+.claude/settings.local.json
