@@ -9,9 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Lighter Composer package** (about 3.6 MB instead of 12.6 MB): source maps, documentation, icons, JavaScript/SCSS sources and build tools are no longer included in the archive. `api/`, `php/`, `diff-viewer/` and the compiled `dist/` JavaScript and CSS files are still shipped, and everything remains available in the Git repository.
+- Development tools only: `basic-ftp` and `playwright-core` added to publish and test the demo site.
 
 ### Fixed
 - **`php` requirement in `composer.json`**: now `^7.4 || ^8.0` instead of `>=7.2 || ^8.0`. The `league/mime-type-detection` dependency already required PHP 7.4, so the package could never be installed on PHP 7.2 or 7.3.
+- **Client-side debug mode** is now off by default in `api/config.php` (`javascript.debug`). It had been shipped enabled since 1.0.0 and filled the browser console.
 - SCSS source maps now use relative paths.
 
 ## [1.0.2] — 2026-09-30

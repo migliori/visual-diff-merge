@@ -29,6 +29,7 @@
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^7.0.2",
     "autoprefixer": "^10.4.21",
+    "basic-ftp": "^6.2.6",
     "chokidar-cli": "^3.0.0",
     "concurrently": "^8.2.0",
     "css-minimizer-webpack-plugin": "^7.0.2",
@@ -38,6 +39,7 @@
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-unused-imports": "^4.1.4",
     "glob": "^11.0.1",
+    "playwright-core": "^1.66.0",
     "postcss": "^8.5.3",
     "postcss-loader": "^8.1.1",
     "postcss-preset-env": "^10.1.5",
