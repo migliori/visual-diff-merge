@@ -5,6 +5,7 @@
 const path = require('path');
 const fs = require('fs');
 const { compile } = require('sass');
+const { fileURLToPath } = require('url');
 
 const targets = [
   { src: 'docs/scss/styles.scss', outDir: 'docs/css', name: 'styles' },
@@ -34,8 +35,15 @@ function compileTarget ({ src, outDir, name }) {
       css += `\n${mapComment}`;
     }
 
+    // Make "sources" relative to the map file (no absolute/personal paths)
+    const sourceMap = { ...result.sourceMap };
+    sourceMap.sources = sourceMap.sources.map((source) => {
+      if (!source.startsWith('file:')) return source;
+      return path.relative(outputDir, fileURLToPath(source)).split(path.sep).join('/');
+    });
+
     fs.writeFileSync(cssPath, css);
-    fs.writeFileSync(mapPath, JSON.stringify(result.sourceMap));
+    fs.writeFileSync(mapPath, JSON.stringify(sourceMap));
 
     console.log(`✔ ${src} → ${path.join(outDir, filename)}`);
   }
