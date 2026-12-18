@@ -3,17 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visual Diff Merge - Documentation | Compare & Merge Code Files</title>
-    <meta name="description" content="Documentation for Visual Diff Merge - a powerful web-based tool for comparing and merging code files with syntax highlighting and intuitive visualization.">
+    <title>Visual Diff Merge Documentation – PHP Diff and Merge Tool</title>
+    <meta name="description" content="Documentation for Visual Diff Merge, an open source PHP and JavaScript tool to compare two files side by side and merge changes in the browser. Features, FAQ.">
     <meta name="keywords" content="diff viewer, code comparison, merge tool, visual diff, documentation, file comparison">
-    <meta name="author" content="Visual Diff Merge">
-    <meta property="og:title" content="Visual Diff Merge - Documentation | Compare & Merge Code Files">
-    <meta property="og:description" content="Documentation for Visual Diff Merge - a powerful web-based tool for comparing and merging code files with visual tools.">
+    <meta name="author" content="Gilles Migliori">
+    <link rel="canonical" href="https://visual-diff-merge.miglisoft.com/docs/">
+    <meta property="og:title" content="Visual Diff Merge Documentation – PHP Diff and Merge Tool">
+    <meta property="og:description" content="Documentation for Visual Diff Merge, an open source PHP and JavaScript tool to compare two files side by side and merge changes in the browser. Features, FAQ.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/docs/index.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Visual Diff Merge - Documentation | Compare & Merge Code Files">
-    <meta name="twitter:description" content="Documentation for Visual Diff Merge - a powerful web-based tool for comparing and merging code files with visual tools.">
+    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/docs/">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Visual Diff Merge Documentation – PHP Diff and Merge Tool">
+    <meta name="twitter:description" content="Documentation for Visual Diff Merge, an open source PHP and JavaScript tool to compare two files side by side and merge changes in the browser. Features, FAQ.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -23,6 +31,115 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pavanam&display=swap">
     <link rel="stylesheet" href="css/styles.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SoftwareSourceCode",
+                "name": "Visual Diff Merge",
+                "description": "PHP and JavaScript library and web tool to compare two files side by side and merge the selected changes.",
+                "url": "https://visual-diff-merge.miglisoft.com/docs/",
+                "codeRepository": "https://github.com/migliori/visual-diff-merge",
+                "programmingLanguage": [
+                    "PHP",
+                    "JavaScript"
+                ],
+                "runtimePlatform": "PHP 7.4 or later",
+                "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "author": {
+                    "@type": "Person",
+                    "name": "Gilles Migliori",
+                    "url": "https://github.com/migliori"
+                },
+                "targetProduct": {
+                    "@type": "SoftwareApplication",
+                    "name": "Visual Diff Merge",
+                    "url": "https://visual-diff-merge.miglisoft.com/",
+                    "applicationCategory": "DeveloperApplication",
+                    "operatingSystem": "Any (web browser)"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is Visual Diff Merge?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Visual Diff Merge is a free, open source web tool, written in PHP and JavaScript, that compares two files or texts side by side with syntax highlighting. You build the merged version by choosing, for each change, the left or the right side."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I compare and merge two files in PHP?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Install the package with composer require migliori/visual-diff-merge, pass your settings with VisualDiffMerge\\Config::loadArray() (including allowedDirectories, the only folders that may be read and written), then load diff-viewer.min.js and file-browser.min.js in your page. Users pick a file, see both versions side by side, click the changes to keep and save the merged file. To get the differences without the interface, call (new VisualDiffMerge\\DiffViewer())->compareContent($old, $new). See the installation guide."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is there an open source visual diff and merge tool that runs in the browser?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Visual Diff Merge runs in any modern browser and is licensed under the GPL-3.0. You can try it online without signing up: paste two texts, upload two files or compare two URLs. To run it on your own server, install it with Composer or from the GitHub repository."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Are my files stored on the server?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No, not in the Text Compare and File Upload modes. The files are read in your browser and their text is sent to the server, which computes the differences in memory and sends them back. Nothing is written to disk. Only the File Browser mode, on your own server, can save the merged file, and only inside the allowed folders."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can it do a three-way merge like Git?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. It compares two versions and lets you pick changes from either side. There is no common ancestor version, so it does not replace a three-way Git merge tool."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which languages are highlighted?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Syntax highlighting uses highlight.js, which supports about 180 languages, including PHP, JavaScript, TypeScript, HTML, CSS, JSON, Python, Java, C#, SQL, YAML and Markdown. The language is detected from the file extension or from the content."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What does it need to run?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "PHP 7.4 or later (PHP 8 is supported), a web server such as Apache or Nginx (the PHP built-in server is enough for testing), and a recent browser. Node.js is only needed to rebuild the JavaScript from source."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How does it compare with desktop tools like WinMerge or Beyond Compare?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Desktop tools do more, such as folder comparison and three-way merges, but each user must install them. Visual Diff Merge runs in the browser and can be built into a web application, so users compare and merge files where they already work, without installing anything."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What is the license?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The GNU General Public License v3.0 or later (GPL-3.0-or-later). It is free to use; read the license to see how it applies when you distribute software that includes it."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
     <!-- Highlight.js -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
@@ -84,13 +201,13 @@
             <div class="top-nav-container">
                 <a href="https://github.com/migliori/visual-diff-merge" target="_blank" class="top-nav-link">GitHub</a>
                 <a href="/docs/" class="top-nav-link">Documentation</a>
-                <a href="/diff-viewer/" class="top-nav-link">Visual Diff Merge</a>
+                <a href="/" class="top-nav-link">Live demo</a>
             </div>
         </div>
 
         <header class="docs-header">
             <h1>Visual Diff Merge</h1>
-            <p class="tagline">A powerful visual diff and merge tool for the web</p>
+            <p class="tagline">Compare files side by side and merge changes in the browser</p>
         </header>
 
         <nav class="docs-nav">
@@ -101,7 +218,7 @@
                 <li><a href="customization.html">Customization</a></li>
                 <li><a href="api.html">API</a></li>
                 <li><a href="architecture.html">Architecture</a></li>
-                <li><a href="/diff-viewer/">Visual Diff Merge</a></li>
+                <li><a href="/">Live demo</a></li>
             </ul>
         </nav>
 
@@ -114,6 +231,7 @@
                     <li><a href="#key-features">Key Features</a></li>
                     <li><a href="#quick-start">Quick Start</a></li>
                     <li><a href="#configuration-intro">Configuration</a></li>
+                    <li><a href="#faq">FAQ</a></li>
                     <li><a href="#getting-help">Getting Help</a></li>
                     <li><a href="#documentation-overview">Documentation Overview</a></li>
                 </ul>
@@ -127,6 +245,7 @@
                     It provides a user-friendly interface for visualizing differences between versions of code, text files,
                     or content from URLs, and offers intuitive merge capabilities.
                 </p>
+                <p><a href="/">Try the live demo</a> (no sign-up) or read the <a href="#faq">FAQ</a>.</p>
 
                 <div class="feature-grid">
                     <div class="feature-card">
@@ -355,6 +474,28 @@ npm run compile-scss</code></pre>
                 <p>
                     For detailed configuration options, see the <a href="customization.html">Customization</a> page.
                 </p>
+            </section>
+
+            <section id="faq">
+                <h2>Frequently Asked Questions</h2>
+                <h3>What is Visual Diff Merge?</h3>
+                <p>Visual Diff Merge is a free, open source web tool, written in PHP and JavaScript, that compares two files or texts side by side with syntax highlighting. You build the merged version by choosing, for each change, the left or the right side.</p>
+                <h3>How do I compare and merge two files in PHP?</h3>
+                <p>Install the package with <code>composer require migliori/visual-diff-merge</code>, pass your settings with <code>VisualDiffMerge\Config::loadArray()</code> (including <code>allowedDirectories</code>, the only folders that may be read and written), then load <code>diff-viewer.min.js</code> and <code>file-browser.min.js</code> in your page. Users pick a file, see both versions side by side, click the changes to keep and save the merged file. To get the differences without the interface, call <code>(new VisualDiffMerge\DiffViewer())-&gt;compareContent($old, $new)</code>. See the <a href="installation.html">installation guide</a>.</p>
+                <h3>Is there an open source visual diff and merge tool that runs in the browser?</h3>
+                <p>Yes. Visual Diff Merge runs in any modern browser and is licensed under the GPL-3.0. You can <a href="/">try it online</a> without signing up: paste two texts, upload two files or compare two URLs. To run it on your own server, install it with Composer or from the <a href="https://github.com/migliori/visual-diff-merge">GitHub repository</a>.</p>
+                <h3>Are my files stored on the server?</h3>
+                <p>No, not in the Text Compare and File Upload modes. The files are read in your browser and their text is sent to the server, which computes the differences in memory and sends them back. Nothing is written to disk. Only the File Browser mode, on your own server, can save the merged file, and only inside the allowed folders.</p>
+                <h3>Can it do a three-way merge like Git?</h3>
+                <p>No. It compares two versions and lets you pick changes from either side. There is no common ancestor version, so it does not replace a three-way Git merge tool.</p>
+                <h3>Which languages are highlighted?</h3>
+                <p>Syntax highlighting uses highlight.js, which supports about 180 languages, including PHP, JavaScript, TypeScript, HTML, CSS, JSON, Python, Java, C#, SQL, YAML and Markdown. The language is detected from the file extension or from the content.</p>
+                <h3>What does it need to run?</h3>
+                <p>PHP 7.4 or later (PHP 8 is supported), a web server such as Apache or Nginx (the PHP built-in server is enough for testing), and a recent browser. Node.js is only needed to rebuild the JavaScript from source.</p>
+                <h3>How does it compare with desktop tools like WinMerge or Beyond Compare?</h3>
+                <p>Desktop tools do more, such as folder comparison and three-way merges, but each user must install them. Visual Diff Merge runs in the browser and can be built into a web application, so users compare and merge files where they already work, without installing anything.</p>
+                <h3>What is the license?</h3>
+                <p>The GNU General Public License v3.0 or later (GPL-3.0-or-later). It is free to use; read the <a href="https://github.com/migliori/visual-diff-merge/blob/main/LICENSE">license</a> to see how it applies when you distribute software that includes it.</p>
             </section>
 
             <section id="getting-help">

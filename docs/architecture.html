@@ -3,17 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visual Diff Merge - Architecture | Technical Design Documentation</title>
-    <meta name="description" content="Technical architecture documentation for Visual Diff Merge. Understand the component structure, data flow, and internal design of this powerful code comparison tool.">
+    <title>Architecture and Data Flow | Visual Diff Merge</title>
+    <meta name="description" content="How Visual Diff Merge works inside: PHP backend and JavaScript components, data flow for each mode, initialization sequence and extension points.">
     <meta name="keywords" content="visual diff merge architecture, code comparison architecture, diff viewer design, merge tool components, PHP JavaScript integration">
-    <meta name="author" content="Visual Diff Merge">
-    <meta property="og:title" content="Visual Diff Merge - Architecture | Technical Design Documentation">
-    <meta property="og:description" content="Technical architecture documentation for Visual Diff Merge. Understand the component structure, data flow, and internal design.">
+    <meta name="author" content="Gilles Migliori">
+    <link rel="canonical" href="https://visual-diff-merge.miglisoft.com/docs/architecture.html">
+    <meta property="og:title" content="Architecture and Data Flow | Visual Diff Merge">
+    <meta property="og:description" content="How Visual Diff Merge works inside: PHP backend and JavaScript components, data flow for each mode, initialization sequence and extension points.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/docs/architecture.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Visual Diff Merge - Architecture | Technical Design Documentation">
-    <meta name="twitter:description" content="Technical architecture documentation for Visual Diff Merge. Understand the component structure, data flow, and internal design.">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Architecture and Data Flow | Visual Diff Merge">
+    <meta name="twitter:description" content="How Visual Diff Merge works inside: PHP backend and JavaScript components, data flow for each mode, initialization sequence and extension points.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -108,8 +116,8 @@
 <body>
     <div class="docs-container">
         <header class="docs-header">
-            <h1>Visual Diff Merge</h1>
-            <p class="tagline">A powerful visual diff and merge tool for the web</p>
+            <h1>Visual Diff Merge Architecture</h1>
+            <p class="tagline">Compare files side by side and merge changes in the browser</p>
         </header>
 
         <nav class="docs-nav">
@@ -120,6 +128,7 @@
                 <li><a href="customization.html">Customization</a></li>
                 <li><a href="api.html">API</a></li>
                 <li class="active"><a href="architecture.html">Architecture</a></li>
+                <li><a href="/">Live demo</a></li>
             </ul>
         </nav>
 

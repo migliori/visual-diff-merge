@@ -20,7 +20,7 @@ Publier veut dire, dans cet ordre : `main` sur GitHub, site de démonstration à
 - Ne lance rien dans les autres projets de Gilles, PHP CRUD Generator compris.
 - `.vscode/sftp.json` contient les identifiants du serveur : `scripts/deploy-site.js` le lit lui-même. N'affiche jamais son contenu. Ignore `.github/`.
 - N'écris sur le serveur qu'avec `scripts/deploy-site.js`. L'extension SFTP de VS Code ne doit jamais envoyer seule (`uploadOnSave` reste à `false`).
-- `.htaccess`, `robots.txt` et `demo-enabler.php` sont nécessaires au site mais ne vont jamais dans Git. Le script les prend sur cet ordinateur.
+- `.htaccess`, `robots.txt`, `demo-enabler.php`, `sitemap.xml`, `llms.txt` et `docs/images/og-image.png` sont nécessaires au site mais ne vont jamais dans Git. Le script les prend sur cet ordinateur (liste `SITE_FILES` de `scripts/deploy-site.js`).
 - Le dépôt est public : aucun chemin personnel, client ou secret dans un fichier enregistré.
 
 ## Ne rien casser dans PHP CRUD Generator

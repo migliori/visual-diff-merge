@@ -34,7 +34,8 @@ const PLAN = path.join(WORK, 'plan.json');
 // Seul ce qui est listé ici part sur le serveur.
 const PACKAGE_DIRS = ['php', 'dist', 'api', 'diff-viewer'];
 const EXTRA_FILES = /^(docs\/(?!scss\/)(?!.*\.map$).+|favicon[^/]*|apple-touch-icon\.png|web-app-manifest-[^/]+\.png|site\.webmanifest)$/;
-const SITE_FILES = ['demo-enabler.php', '.htaccess', 'robots.txt'];
+// Fichiers propres au site de démonstration : hors de Git, pris sur cet ordinateur.
+const SITE_FILES = ['demo-enabler.php', '.htaccess', 'robots.txt', 'sitemap.xml', 'llms.txt', 'docs/images/og-image.png'];
 
 // Jamais supprimé, ni proposé à la suppression.
 const KEEP = /^(\.well-known|cgi-bin)(\/|$)/;

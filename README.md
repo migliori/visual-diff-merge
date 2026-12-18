@@ -1,4 +1,4 @@
-# Visual Diff Merge Tool
+# Visual Diff Merge
 
 [![Version](https://img.shields.io/github/package-json/v/migliori/visual-diff-merge)](https://github.com/migliori/visual-diff-merge)
 [![Packagist Version](https://img.shields.io/packagist/v/migliori/visual-diff-merge)](https://packagist.org/packages/migliori/visual-diff-merge)
@@ -8,11 +8,19 @@
 [![Contributors](https://img.shields.io/github/contributors/migliori/visual-diff-merge)](https://github.com/migliori/visual-diff-merge/graphs/contributors)
 [![Issues](https://img.shields.io/github/issues/migliori/visual-diff-merge)](https://github.com/migliori/visual-diff-merge/issues)
 
-***Visual Diff-Merge*** is a web-based tool for comparing, selecting, and merging code changes. With a split-view interface, it lets you view two versions side by side for easy diffing and merging. Built with PHP and JavaScript, it supports automatic language detection and syntax highlighting for over 180 programming languages, including HTML, Twig, PHP, JavaScript, JSON, TypeScript, Python, Ruby, Java, C#, CSS, XML, YAML, Markdown, SQL, and many more.
+**Visual Diff Merge compares two files or texts side by side in the browser and lets you merge the changes you pick.** It is a free, open source (GPL-3.0) diff and merge tool written in PHP and JavaScript, with syntax highlighting for about 180 languages, and a Composer package you can embed in your own PHP application.
 
-![Visual Diff Merge Screenshot](docs/images/screenshots/file-browser.png)
+**🔥 [Try the live demo](https://visual-diff-merge.miglisoft.com)**: paste two texts, upload two files or compare two URLs. No sign-up, nothing to install.
 
-**🔥 [Try it online at visual-diff-merge.miglisoft.com](https://visual-diff-merge.miglisoft.com)** - No installation required!
+![Visual Diff Merge: two versions of a JavaScript file side by side, clicking the changes to keep](https://raw.githubusercontent.com/migliori/visual-diff-merge/main/docs/images/screenshots/demo.gif)
+
+**What it is for**
+
+- **Embed a compare-and-merge screen in a PHP app**: admin panels, CMS back offices, code generators that regenerate files users have edited by hand.
+- **Compare and merge without Git**: click each change to keep the left or the right version, preview the result, then save, copy or download it.
+- **Quick online diff**: compare two snippets, two local files or two URLs with syntax highlighting (HTML, Twig, PHP, JavaScript, TypeScript, JSON, Python, Ruby, Java, C#, CSS, XML, YAML, Markdown, SQL and many more).
+
+It is a two-way compare-and-merge tool: there is no three-way merge with a common ancestor.
 
 ## 🚀 Features
 
@@ -24,6 +32,8 @@
   - **Text Compare**: Paste code snippets directly for comparison
   - **URL Compare**: Compare content from two URLs
 - **Syntax highlighting** powered by highlight.js with support for over 180 programming languages
+- **Private by design** in the Text Compare and File Upload modes: the diff is computed in memory, nothing is written on the server
+- **Composer package** (`migliori/visual-diff-merge`, PHP 7.4+), configurable from your own code with `Config::loadArray()`
 - **Responsive design** that works on desktop and tablet devices
 - **Customizable themes** with both dark and light modes
 - **Language internationalization** support
@@ -312,9 +322,9 @@ This project is licensed under the **GNU General Public License v3.0 or later** 
 ## 👏 Acknowledgements
 
 - [highlight.js](https://highlightjs.org/) for syntax highlighting
-- [PHP-Diff](https://github.com/chrisboulton/php-diff) for the diff generation
+- [sebastian/diff](https://github.com/sebastianbergmann/diff) for the diff generation
 
 ---
-📚 **Documentation**: [visual-diff-merge.miglisoft.com/docs/](https://visual-diff-merge.miglisoft.com/docs/)
+📚 **Documentation**: [visual-diff-merge.miglisoft.com/docs/](https://visual-diff-merge.miglisoft.com/docs/) ([FAQ](https://visual-diff-merge.miglisoft.com/docs/#faq))
 🌐 **Website**: [visual-diff-merge.miglisoft.com](https://visual-diff-merge.miglisoft.com)
 💬 **Issues**: [GitHub Issues](https://github.com/migliori/visual-diff-merge/issues)

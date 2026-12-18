@@ -1,8 +1,28 @@
 {
     "name": "migliori/visual-diff-merge",
-    "description": "A web-based tool for comparing, selecting, and merging code changes with a split-view interface",
+    "description": "Compare two files or texts side by side in the browser and merge the changes you pick: visual diff and merge tool with syntax highlighting, embeddable in PHP apps",
     "type": "library",
+    "keywords": [
+        "diff",
+        "merge",
+        "visual diff",
+        "diff viewer",
+        "merge tool",
+        "side by side",
+        "compare files",
+        "file comparison",
+        "text comparison",
+        "code comparison",
+        "syntax highlighting",
+        "split view"
+    ],
+    "homepage": "https://visual-diff-merge.miglisoft.com",
     "license": "GPL-3.0-or-later",
+    "support": {
+        "issues": "https://github.com/migliori/visual-diff-merge/issues",
+        "source": "https://github.com/migliori/visual-diff-merge",
+        "docs": "https://visual-diff-merge.miglisoft.com/docs/"
+    },
     "require": {
         "php": "^7.4 || ^8.0",
         "sebastian/diff": "^4.0",

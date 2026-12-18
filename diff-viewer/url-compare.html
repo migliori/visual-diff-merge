@@ -4,18 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>URL Comparison - Visual-Diff-Merge Tool</title>
-    <meta name="description" content="Compare the content of two different URLs with Visual-Diff-Merge. Easily visualize differences between web pages with our URL comparison tool.">
+    <title>Compare Two URLs Side by Side | Visual Diff Merge</title>
+    <meta name="description" content="Fetch two URLs and compare their content side by side with syntax highlighting: HTML, CSS, JavaScript, JSON and more. Pick the changes to keep and merge them.">
     <meta name="keywords" content="URL comparison, web content diff, Visual-Diff-Merge, online diff tool, website comparison">
-    <meta name="author" content="Visual-Diff-Merge">
+    <meta name="author" content="Gilles Migliori">
     <!-- No canonical URL to allow flexible hosting -->
-    <meta property="og:title" content="URL Comparison - Visual-Diff-Merge Tool">
-    <meta property="og:description" content="Compare the content of two different URLs with syntax highlighting and visual diff tools.">
+    <meta property="og:title" content="Compare Two URLs Side by Side | Visual Diff Merge">
+    <meta property="og:description" content="Fetch two URLs and compare their content side by side with syntax highlighting: HTML, CSS, JavaScript, JSON and more. Pick the changes to keep and merge them.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/diff-viewer/url-compare.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="URL Comparison - Visual-Diff-Merge Tool">
-    <meta name="twitter:description" content="Compare the content of two different URLs with syntax highlighting and visual diff tools.">
+    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/url-compare.html">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compare Two URLs Side by Side | Visual Diff Merge">
+    <meta name="twitter:description" content="Fetch two URLs and compare their content side by side with syntax highlighting: HTML, CSS, JavaScript, JSON and more. Pick the changes to keep and merge them.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -40,14 +47,21 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Visual-Diff-Merge URL Comparison",
-        "description": "Compare the content of two different URLs with syntax highlighting and visual diff tools",
+        "name": "Visual Diff Merge – URL Compare",
+        "url": "https://visual-diff-merge.miglisoft.com/url-compare.html",
+        "description": "Fetch two URLs and compare their content side by side with syntax highlighting: HTML, CSS, JavaScript, JSON and more. Pick the changes to keep and merge them.",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web Browser",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
         "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
+        },
+        "isPartOf": {
+            "@type": "SoftwareApplication",
+            "name": "Visual Diff Merge",
+            "url": "https://visual-diff-merge.miglisoft.com/"
         }
     }
     </script>
@@ -58,12 +72,14 @@
         <div class="top-nav-container">
             <a href="https://github.com/migliori/visual-diff-merge" target="_blank" class="top-nav-link">GitHub</a>
             <a href="/docs/" class="top-nav-link">Documentation</a>
-            <a href="/app/" class="top-nav-link">Visual Diff Merge</a>
+            <a href="./" class="top-nav-link">Home</a>
         </div>
     </div>
 
     <div class="vdm-container vdm-p-3">
-        <h1 class="vdm-mb-3">URL Comparison</h1>
+        <h1 class="vdm-mb-3">Compare Two URLs</h1>
+
+        <p class="vdm-mb-3">Enter two URLs to fetch their content and compare it side by side, with syntax highlighting for HTML, CSS, JavaScript, JSON and more.</p>
         <p class="vdm-mb-4"><a href="index.html" class="vdm-btn vdm-btn--flat vdm-btn-sm">← Back Home</a></p>
 
         <div class="vdm-card vdm-p-3 vdm-mb-4">

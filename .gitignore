@@ -44,6 +44,14 @@ demo-enabler.php
 .htaccess
 robots.txt
 
+# Demo site only: sent by scripts/deploy-site.js from this computer
+/sitemap.xml
+/llms.txt
+/docs/images/og-image.png
+
+# Promotion drafts (local only)
+/marketing/
+
 # Local tool settings
 .serena/
 .claude/settings.local.json

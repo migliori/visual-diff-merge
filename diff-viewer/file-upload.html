@@ -3,18 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>File Upload Comparison - Visual-Diff-Merge Tool</title>
-    <meta name="description" content="Upload and compare files with Visual-Diff-Merge. Visualize differences between file versions with syntax highlighting and merge capabilities.">
+    <title>Compare Two Files Online (Upload) | Visual Diff Merge</title>
+    <meta name="description" content="Upload two local files and compare them side by side in your browser with syntax highlighting. Nothing is stored on the server. Pick changes and merge them.">
     <meta name="keywords" content="file upload comparison, diff viewer, Visual-Diff-Merge, file diff, merge tool, code comparison">
-    <meta name="author" content="Visual-Diff-Merge">
+    <meta name="author" content="Gilles Migliori">
     <!-- No canonical URL to allow flexible hosting -->
-    <meta property="og:title" content="File Upload Comparison - Visual-Diff-Merge Tool">
-    <meta property="og:description" content="Upload and compare files with Visual-Diff-Merge. Visualize differences with syntax highlighting.">
+    <meta property="og:title" content="Compare Two Files Online (Upload) | Visual Diff Merge">
+    <meta property="og:description" content="Upload two local files and compare them side by side in your browser with syntax highlighting. Nothing is stored on the server. Pick changes and merge them.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/diff-viewer/file-upload.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="File Upload Comparison - Visual-Diff-Merge Tool">
-    <meta name="twitter:description" content="Upload and compare files with Visual-Diff-Merge. Visualize differences with syntax highlighting.">
+    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/file-upload.html">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compare Two Files Online (Upload) | Visual Diff Merge">
+    <meta name="twitter:description" content="Upload two local files and compare them side by side in your browser with syntax highlighting. Nothing is stored on the server. Pick changes and merge them.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -38,14 +45,21 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Visual-Diff-Merge File Upload Comparison",
-        "description": "Upload and compare files with syntax highlighting and visual diff tools",
+        "name": "Visual Diff Merge – File Upload",
+        "url": "https://visual-diff-merge.miglisoft.com/file-upload.html",
+        "description": "Upload two local files and compare them side by side in your browser with syntax highlighting. Nothing is stored on the server. Pick changes and merge them.",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web Browser",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
         "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
+        },
+        "isPartOf": {
+            "@type": "SoftwareApplication",
+            "name": "Visual Diff Merge",
+            "url": "https://visual-diff-merge.miglisoft.com/"
         }
     }
     </script>
@@ -55,12 +69,14 @@
         <div class="top-nav-container">
             <a href="https://github.com/migliori/visual-diff-merge" target="_blank" class="top-nav-link">GitHub</a>
             <a href="/docs/" class="top-nav-link">Documentation</a>
-            <a href="/diff-viewer/" class="top-nav-link">Visual Diff Merge</a>
+            <a href="./" class="top-nav-link">Home</a>
         </div>
     </div>
 
     <div class="container">
-        <h1>File Upload Comparison</h1>
+        <h1>Compare Two Files</h1>
+
+        <p>Pick two files from your computer to compare them side by side. The files are read in your browser and compared in memory: nothing is stored on the server.</p>
         <p><a href="index.html">← Back Home</a></p>
 
         <form id="file-upload-form" class="vdm-form vdm-d-flex vdm-flex-column">

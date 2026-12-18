@@ -12,8 +12,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Local file read and server-side request forgery (SSRF) through URL comparisons**: `api/get-url-content.php` accepted `file://` URLs, and the URL modes of `api/diff-processor.php` (`DiffViewer::compareUrls()`) accepted any stream. Both now go through the new `Security::fetchRemoteUrl()`: `http` and `https` only, no credentials in the URL, every address of the host must be public (private, loopback, link-local, carrier-grade NAT, multicast and reserved ranges are refused, IPv4 and IPv6), the request is sent to the address that was checked, redirects are followed by hand and each one is checked again (5 at most), and responses are limited to 10 MB. Set the new `php.security.allowPrivateUrls` option to `true` to compare pages on a private network. The URL + text mode no longer builds `data:` URLs internally.
 - **`Security::isPathAllowed()` accepted sibling directories**: with `/var/www/files` allowed, `/var/www/files-private` passed the prefix test. The path must now be the allowed directory itself or lie inside it (case-insensitive on Windows).
 
+### Changed
+- **`composer.json`**: clearer `description`, plus `keywords`, `homepage` and `support` links, used by the Packagist search. No change to the requirements.
+- **Example pages in `diff-viewer/`**: descriptive titles, headings and short introductions; Open Graph and Twitter Card images; `og:url` now points to the clean demo URLs; richer JSON-LD (`SoftwareApplication` on the home page, `WebApplication` on each mode page). The "Visual Diff Merge" link of the top bar is now "Home" and points to `./` (the URL Compare page pointed to a missing `/app/`). Element IDs and scripts are unchanged.
+- **`favicon.svg`** is 12 KB instead of 1.4 MB: it embedded a 1024 × 1024 PNG and was downloaded by every page.
+
 ### Fixed
 - **Raw translation keys in the Text Compare, URL Compare and File Upload modes**: after a comparison, buttons and dialogs showed `checkAll`, `unresolvedConflicts`, `continueResolving`, `mergeAnyway`... instead of their labels. `DiffConfigManager.setDiffConfigSafe()` (`src/utils/DiffConfigManager.js`) replaced `window.diffConfig` with the API response, which carries `lang` and `translations` only inside `config`, so the viewer (a separate bundle, with its own `TranslationManager`) found no translations. `lang` and `translations` are now kept at root level, taken from the response or else from the values already loaded. The File Browser mode was not affected.
+
+### Documentation
+- Installation page: the configuration table lists the new `php.security.allowPrivateUrls` option and explains `allowedDirectories`.
+- Documentation pages: unique titles and descriptions, canonical URLs, Open Graph images, a "Live demo" link in the navigation, and a **FAQ** on the overview page (with `FAQPage` and `SoftwareSourceCode` JSON-LD).
+- README: clearer first sentence and use cases, animated demo, corrected acknowledgement (the diff is computed by sebastian/diff, not PHP-Diff).
+- Demo site: `sitemap.xml`, `llms.txt` and an Open Graph image. Like `robots.txt`, they are specific to the demo site and stay out of the repository; `scripts/deploy-site.js` sends them from the local machine.
 
 ## [1.0.3] — 2026-12-18
 

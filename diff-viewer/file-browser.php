@@ -75,18 +75,25 @@ $newFiles = $fileBrowser->getFiles($config['new']['files'], $config['new']['base
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>File Browser Comparison - Visual-Diff-Merge Tool</title>
-    <meta name="description" content="Browse and compare sample files with Visual-Diff-Merge. Explore code differences across multiple file types with syntax highlighting and merge capabilities.">
+    <title>Compare Server Files Side by Side | Visual Diff Merge</title>
+    <meta name="description" content="Pick a file found in two server folders, view both versions side by side with syntax highlighting and merge the changes you want to keep.">
     <meta name="keywords" content="file browser, code comparison, Visual-Diff-Merge, diff viewer, merge tool, code analysis">
-    <meta name="author" content="Visual-Diff-Merge">
+    <meta name="author" content="Gilles Migliori">
     <!-- No canonical URL to allow flexible hosting -->
-    <meta property="og:title" content="File Browser Comparison - Visual-Diff-Merge Tool">
-    <meta property="og:description" content="Browse and compare sample files with Visual-Diff-Merge. Explore code differences with syntax highlighting.">
+    <meta property="og:title" content="Compare Server Files Side by Side | Visual Diff Merge">
+    <meta property="og:description" content="Pick a file found in two server folders, view both versions side by side with syntax highlighting and merge the changes you want to keep.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/diff-viewer/file-browser.php">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="File Browser Comparison - Visual-Diff-Merge Tool">
-    <meta name="twitter:description" content="Browse and compare sample files with Visual-Diff-Merge. Explore code differences with syntax highlighting.">
+    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/file-browser.php">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compare Server Files Side by Side | Visual Diff Merge">
+    <meta name="twitter:description" content="Pick a file found in two server folders, view both versions side by side with syntax highlighting and merge the changes you want to keep.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -112,14 +119,21 @@ $newFiles = $fileBrowser->getFiles($config['new']['files'], $config['new']['base
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Visual-Diff-Merge File Browser",
-        "description": "Browse and compare sample files with syntax highlighting and visual diff tools",
+        "name": "Visual Diff Merge – File Browser",
+        "url": "https://visual-diff-merge.miglisoft.com/file-browser.php",
+        "description": "Pick a file found in two server folders, view both versions side by side with syntax highlighting and merge the changes you want to keep.",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web Browser",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
         "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
+        },
+        "isPartOf": {
+            "@type": "SoftwareApplication",
+            "name": "Visual Diff Merge",
+            "url": "https://visual-diff-merge.miglisoft.com/"
         }
     }
     </script>
@@ -130,13 +144,15 @@ $newFiles = $fileBrowser->getFiles($config['new']['files'], $config['new']['base
         <div class="top-nav-container">
             <a href="https://github.com/migliori/visual-diff-merge" target="_blank" class="top-nav-link">GitHub</a>
             <a href="/docs/" class="top-nav-link">Documentation</a>
-            <a href="/diff-viewer/" class="top-nav-link">Visual Diff Merge</a>
+            <a href="./" class="top-nav-link">Home</a>
         </div>
     </div>
 
     <div class="container p-3">
 
-        <h1 class="mb-3">File Browser Comparison</h1>
+        <h1 class="mb-3">Compare Server Files</h1>
+
+        <p class="mb-3">Choose a file that exists in both sample folders to see the two versions side by side, then click the changes you want to keep and apply the merge.</p>
 
         <p class="mb-4"><a href="index.html" class="btn btn-flat btn-sm">← Back Home</a></p>
 

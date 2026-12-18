@@ -3,18 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visual-Diff-Merge - Visual Code Comparison Tool</title>
-    <meta name="description" content="Compare and merge code files visually with syntax highlighting. Visual-Diff-Merge provides multiple comparison methods: file browser, file upload, text comparison, and URL comparison.">
+    <title>Visual Diff Merge – Compare and Merge Two Files Online</title>
+    <meta name="description" content="Free, open source tool to compare two files or texts side by side with syntax highlighting, pick changes from either side and save the merged result.">
     <meta name="keywords" content="visual diff, code comparison, merge tool, diff viewer, syntax highlighting">
-    <meta name="author" content="Visual-Diff-Merge">
+    <meta name="author" content="Gilles Migliori">
     <!-- No canonical URL to allow flexible hosting -->
-    <meta property="og:title" content="Visual-Diff-Merge - Visual Code Comparison Tool">
-    <meta property="og:description" content="Compare and merge code files visually with syntax highlighting in multiple ways.">
+    <meta property="og:title" content="Visual Diff Merge – Compare and Merge Two Files Online">
+    <meta property="og:description" content="Free, open source tool to compare two files or texts side by side with syntax highlighting, pick changes from either side and save the merged result.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/diff-viewer/index.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Visual-Diff-Merge - Visual Code Comparison Tool">
-    <meta name="twitter:description" content="Compare and merge code files visually with syntax highlighting in multiple ways.">
+    <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Visual Diff Merge – Compare and Merge Two Files Online">
+    <meta name="twitter:description" content="Free, open source tool to compare two files or texts side by side with syntax highlighting, pick changes from either side and save the merged result.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -29,14 +36,43 @@
     {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Visual-Diff-Merge",
-        "description": "Compare and merge code files visually with syntax highlighting",
+        "name": "Visual Diff Merge",
+        "url": "https://visual-diff-merge.miglisoft.com/",
+        "description": "Free, open source tool to compare two files or texts side by side with syntax highlighting, pick changes from either side and save the merged result.",
         "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "File comparison and merge",
+        "operatingSystem": "Any (web browser); server: PHP 7.4 or later",
+        "isAccessibleForFree": true,
         "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
-        }
+        },
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "image": "https://visual-diff-merge.miglisoft.com/docs/images/og-image.png",
+        "screenshot": [
+            "https://visual-diff-merge.miglisoft.com/docs/images/screenshots/file-browser.png",
+            "https://visual-diff-merge.miglisoft.com/docs/images/screenshots/file-upload.png",
+            "https://visual-diff-merge.miglisoft.com/docs/images/screenshots/text-compare.png",
+            "https://visual-diff-merge.miglisoft.com/docs/images/screenshots/url-compare.png"
+        ],
+        "featureList": [
+            "Side-by-side comparison with syntax highlighting for about 180 languages",
+            "Click each change to keep the left or the right version",
+            "Preview, copy, download or save the merged result",
+            "Compare pasted texts, uploaded files, URLs or server folders",
+            "Composer package to embed in PHP applications"
+        ],
+        "author": {
+            "@type": "Person",
+            "name": "Gilles Migliori",
+            "url": "https://github.com/migliori"
+        },
+        "downloadUrl": "https://packagist.org/packages/migliori/visual-diff-merge",
+        "sameAs": [
+            "https://github.com/migliori/visual-diff-merge",
+            "https://packagist.org/packages/migliori/visual-diff-merge"
+        ]
     }
     </script>
 </head>
@@ -45,14 +81,14 @@
         <div class="top-nav-container">
             <a href="https://github.com/migliori/visual-diff-merge" target="_blank" class="top-nav-link">GitHub</a>
             <a href="/docs/" class="top-nav-link">Documentation</a>
-            <a href="/diff-viewer/" class="top-nav-link">Visual Diff Merge</a>
+            <a href="./" class="top-nav-link">Home</a>
         </div>
     </div>
 
     <div class="container">
-        <h1>Diff Viewer</h1>
+        <h1>Compare and Merge Two Files Side by Side</h1>
 
-        <p>Welcome to the Visual-Diff-Merge Diff Viewer page. Choose a Diff Viewer mode below to get started:</p>
+        <p>Visual Diff Merge is a free, open source tool that shows two versions of a file or text side by side, with syntax highlighting. Click the changes you want to keep from each side, preview the result and save it. Choose a mode below to try it, no sign-up needed:</p>
 
         <div class="diff-viewer-grid">
             <div class="example-card">
@@ -91,6 +127,13 @@
                 <a href="url-compare.html" class="example-link">Try URL Compare</a>
             </div>
         </div>
+
+        <section class="about">
+            <h2>About Visual Diff Merge</h2>
+            <p>It runs on PHP 7.4 or later and plain JavaScript. The differences are computed on the server with sebastian/diff and highlighted in the browser with highlight.js (about 180 languages). It compares two versions; it is not a three-way merge tool.</p>
+            <p>Developers can install it with Composer (<code>composer require migliori/visual-diff-merge</code>) and embed the compare screen in their own admin panel, CMS or code generator. It is licensed under the GPL-3.0.</p>
+            <p><a href="/docs/">Documentation</a> · <a href="/docs/#faq">FAQ</a> · <a href="/docs/installation.html">Installation</a> · <a href="https://github.com/migliori/visual-diff-merge">Source code on GitHub</a></p>
+        </section>
 
         <footer class="footer-sticky">
             <p><a href="https://github.com/migliori/visual-diff-merge">View on GitHub</a></p>

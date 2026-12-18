@@ -3,17 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Installation Guide - Visual Diff Merge | Setup & Configuration</title>
-    <meta name="description" content="Comprehensive installation guide for Visual Diff Merge. Learn how to install, configure, and deploy this powerful code comparison and merging tool.">
+    <title>Installation and Configuration | Visual Diff Merge</title>
+    <meta name="description" content="Install Visual Diff Merge with Composer or from source, set allowed directories, language and themes, and run it on Apache, Nginx or the PHP built-in server.">
     <meta name="keywords" content="visual diff merge installation, code comparison setup, diff viewer configuration, merge tool installation, PHP diff tool">
-    <meta name="author" content="Visual Diff Merge">
-    <meta property="og:title" content="Installation Guide - Visual Diff Merge | Setup & Configuration">
-    <meta property="og:description" content="Comprehensive installation guide for Visual Diff Merge. Learn how to install, configure, and deploy this powerful code comparison and merging tool.">
+    <meta name="author" content="Gilles Migliori">
+    <link rel="canonical" href="https://visual-diff-merge.miglisoft.com/docs/installation.html">
+    <meta property="og:title" content="Installation and Configuration | Visual Diff Merge">
+    <meta property="og:description" content="Install Visual Diff Merge with Composer or from source, set allowed directories, language and themes, and run it on Apache, Nginx or the PHP built-in server.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://visual-diff-merge.miglisoft.com/docs/installation.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Installation Guide - Visual Diff Merge | Setup & Configuration">
-    <meta name="twitter:description" content="Comprehensive installation guide for Visual Diff Merge. Learn how to install, configure, and deploy this powerful code comparison and merging tool.">
+    <meta property="og:site_name" content="Visual Diff Merge">
+    <meta property="og:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Installation and Configuration | Visual Diff Merge">
+    <meta name="twitter:description" content="Install Visual Diff Merge with Composer or from source, set allowed directories, language and themes, and run it on Apache, Nginx or the PHP built-in server.">
+    <meta name="twitter:image" content="https://visual-diff-merge.miglisoft.com/docs/images/og-image.png">
+    <meta name="twitter:image:alt" content="Visual Diff Merge showing two versions of a PHP file side by side">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -34,8 +42,8 @@
 <body>
     <div class="docs-container">
         <header class="docs-header">
-            <h1>Visual Diff Merge</h1>
-            <p class="tagline">A powerful visual diff and merge tool for the web</p>
+            <h1>Visual Diff Merge Installation Guide</h1>
+            <p class="tagline">Compare files side by side and merge changes in the browser</p>
         </header>
 
         <nav class="docs-nav">
@@ -46,6 +54,7 @@
                 <li><a href="customization.html">Customization</a></li>
                 <li><a href="api.html">API</a></li>
                 <li><a href="architecture.html">Architecture</a></li>
+                <li><a href="/">Live demo</a></li>
             </ul>
         </nav>
 
@@ -235,7 +244,8 @@ return [
         'security' => [
             'csrfProtection' => true,
             'salt' => '',
-            'allowedDirectories' => []
+            'allowedDirectories' => [],
+            'allowPrivateUrls' => false
         ],
         'paths' => [
             'base' => ''
@@ -313,8 +323,13 @@ return [
                         </tr>
                         <tr>
                             <td><code>php.security.allowedDirectories</code></td>
-                            <td>List of allowed directories that can be accessed</td>
+                            <td>The only directories the API reads or writes. Any file path sent by the browser outside these directories is refused.</td>
                             <td><code>[]</code> (only application root is allowed)</td>
+                        </tr>
+                        <tr>
+                            <td><code>php.security.allowPrivateUrls</code></td>
+                            <td>Let URL Compare fetch private network addresses (localhost, 10.x, 192.168.x...). Only <code>http</code> and <code>https</code> URLs are ever fetched.</td>
+                            <td><code>false</code></td>
                         </tr>
                         <tr>
                             <td><code>php.paths.base</code></td>
