@@ -116,28 +116,34 @@ class DiffViewer
             $this->config['language'] = $language;
         }
 
-        // Check if content is minified
+        // Beautify minified content, only for extensions the beautifier supports.
+        // Never echo anything here: this output is returned as JSON by the API.
         $wasBeautified = false;
-        try {
-            $oldIsMinified = CodeBeautifier::isLikelyMinified($oldContent, $fileExtension);
-            $newIsMinified = CodeBeautifier::isLikelyMinified($newContent, $fileExtension);
+        if (!empty($fileExtension) && CodeBeautifier::isExtensionSupported($fileExtension)) {
+            try {
+                $oldIsMinified = CodeBeautifier::isLikelyMinified($oldContent, $fileExtension);
+                $newIsMinified = CodeBeautifier::isLikelyMinified($newContent, $fileExtension);
 
-            // If either file is minified, beautify both for better comparison
-            if ($oldIsMinified || $newIsMinified) {
-                $wasBeautified = true;
-                $oldContent = CodeBeautifier::beautify($oldContent, $fileExtension);
-                $newContent = CodeBeautifier::beautify($newContent, $fileExtension);
+                // If either file is minified, beautify both for better comparison
+                if ($oldIsMinified || $newIsMinified) {
+                    $beautifiedOld = CodeBeautifier::beautify($oldContent, $fileExtension);
+                    $beautifiedNew = CodeBeautifier::beautify($newContent, $fileExtension);
 
-                $this->displayContent = [
-                    'old' => $oldContent,
-                    'new' => $newContent
-                ];
+                    $oldContent = $beautifiedOld;
+                    $newContent = $beautifiedNew;
+                    $wasBeautified = true;
+
+                    $this->displayContent = [
+                        'old' => $oldContent,
+                        'new' => $newContent
+                    ];
+                }
+            } catch (\Throwable $e) {
+                // Proceed with the original content
+                if (!empty($this->config['debug'])) {
+                    DebugLogger::log('Beautification skipped: ' . $e->getMessage());
+                }
             }
-        } catch (\InvalidArgumentException $e) {
-            // Log the warning but continue with original content
-            $warningMessage = "<div style=\"background-color: #fff3cd; color: #856404; padding: 12px 15px; margin: 15px 0; border-left: 5px solid #ffeeba; border-radius: 4px; font-family: sans-serif;\"><strong style=\"margin-right: 5px;\">⚠️ Warning:</strong> Beautification unavailable: " . $e->getMessage() . "</div>";
-            echo $warningMessage;
-            // Proceed with original content
         }
 
         // Create diff - don't limit context lines to ensure full file comparison

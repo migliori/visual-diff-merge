@@ -336,8 +336,9 @@ setTimeout(() => {
                             <div id="file-upload" class="mode-section">
                                 <h3>File Upload Mode</h3>
                                 <p>
-                                    The File Upload mode allows users to upload two files from their local machine for comparison.
+                                    The File Upload mode lets users pick two files from their local machine and compare them.
                                     This mode does not require server-side file access but still needs PHP for diff processing.
+                                    Despite its name, it stores nothing on the server: see the notes below.
                                 </p>
 
                                 <h4>Required Files</h4>
@@ -427,8 +428,11 @@ setTimeout(() => {
                                 <ul>
                                     <li>Files are read on the client side using JavaScript's FileReader API</li>
                                     <li>Only the file content is sent to the server, not the actual files</li>
+                                    <li><strong>Nothing is written to disk on the server</strong>: <code>diff-processor.php</code> computes the diff in memory and returns it</li>
+                                    <li>Saving to the server is not available in this mode (the <code>saveOptions</code> settings only apply to File Browser mode): copy or download the merged result from the browser</li>
+                                    <li>The content is sent in a JSON request body, so the maximum size is set by PHP's <code>post_max_size</code>, not <code>upload_max_filesize</code>. Large files may also need a higher <code>memory_limit</code></li>
+                                    <li>Content that looks minified is beautified before the diff, for <code>js</code>, <code>css</code>, <code>html</code>, <code>php</code> and <code>json</code> files only. Other files, such as <code>.txt</code>, are compared as they are</li>
                                     <li>Loading indicators are created dynamically by the LoaderManager utility</li>
-                                    <li>File size limitations apply based on your server configuration</li>
                                 </ul>
                             </div>
 

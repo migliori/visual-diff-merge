@@ -528,10 +528,10 @@
                 <div class="sequence-diagram">
                     <ol class="sequence-list">
                         <li>
-                            <strong>User</strong> → <strong>FileUploadManager</strong>: Upload files for comparison
+                            <strong>User</strong> → <strong>FileUploadManager</strong>: Select two local files for comparison
                         </li>
                         <li>
-                            <strong>FileUploadManager</strong>: Read file content from uploaded files
+                            <strong>FileUploadManager</strong>: Read the file content in the browser (FileReader API)
                         </li>
                         <li>
                             <strong>FileUploadManager</strong> → <strong>diff-processor.php</strong>: Send content for diff processing
@@ -626,7 +626,9 @@
 
                 <h3>File Upload Mode</h3>
                 <p>
-                    File Upload mode enables users to upload files from their local system for comparison.
+                    File Upload mode enables users to compare files from their local system. The files are read in the
+                    browser and only their text content is sent to the server as JSON. The server computes the diff in
+                    memory and writes nothing to disk, so server-side saving is not available in this mode.
                 </p>
                 <div class="flow-diagram">
                     <div class="mermaid-container" data-diagram-file="images/mode-file-upload-flow.svg">

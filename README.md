@@ -163,8 +163,13 @@ Visual Diff Merge offers four distinct usage modes, each requiring specific file
 - **Required Files**:
   - `file-upload.html`
   - `file-upload.min.js`
-- **Description**: Upload two files from your local machine
+- **Description**: Pick two files from your local machine and compare them
 - **Example**: `diff-viewer/file-upload.html`
+- **Privacy and limits**:
+  - The files are read in the browser. Only their text content is sent to `api/diff-processor.php`, which computes the diff in memory and returns it. **Nothing is written to disk on the server.**
+  - Saving to the server is not available in this mode: copy or download the merged result from the browser.
+  - The content travels in a JSON request body, so the maximum size is set by PHP's `post_max_size` (not `upload_max_filesize`). Large files may also need a higher `memory_limit`.
+  - Content that looks minified is beautified before the diff, for `js`, `css`, `html`, `php` and `json` files only. Other files are compared as they are.
 
 ### 3. Text Compare Mode
 - **Required Files**:
