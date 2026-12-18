@@ -65,7 +65,11 @@ return [
                 // realpath(__DIR__ . '/../diff-viewer/samples'),
                 // '/var/www/html/my-project',
                 // 'C:\\Projects\\my-files'
-            ]
+            ],
+
+            // Allow URL comparisons to reach private or reserved network addresses
+            // (localhost, 10.x, 192.168.x, cloud metadata...). Keep false on a public site.
+            'allowPrivateUrls' => false
         ],
 
         /**

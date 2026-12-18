@@ -5,6 +5,13 @@ All notable changes to the "visual-diff-merge" library will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] — Unreleased
+
+### Security
+- **Arbitrary file read through `api/diff-processor.php`**: the endpoint read any file path sent by the browser (`old`/`new` → `server_path` and `path`) without checking `php.security.allowedDirectories`. Anyone able to reach the API, including on the public demo site, could read files readable by the web server. Every `server_path` and `path` of a `file` comparison is now checked with `Security::isPathAllowed()`, before any filesystem call; a path outside the allowed directories, or that uses a stream wrapper (`php://`, `phar://`, `file://`...), is refused with `{"success": false, "error": "Access denied: Path is outside allowed directories"}`. Host applications that turn reference IDs into real paths inside their allowed directories (such as PHP CRUD Generator) are not affected.
+- **Local file read and server-side request forgery (SSRF) through URL comparisons**: `api/get-url-content.php` accepted `file://` URLs, and the URL modes of `api/diff-processor.php` (`DiffViewer::compareUrls()`) accepted any stream. Both now go through the new `Security::fetchRemoteUrl()`: `http` and `https` only, no credentials in the URL, every address of the host must be public (private, loopback, link-local, carrier-grade NAT, multicast and reserved ranges are refused, IPv4 and IPv6), the request is sent to the address that was checked, redirects are followed by hand and each one is checked again (5 at most), and responses are limited to 10 MB. Set the new `php.security.allowPrivateUrls` option to `true` to compare pages on a private network. The URL + text mode no longer builds `data:` URLs internally.
+- **`Security::isPathAllowed()` accepted sibling directories**: with `/var/www/files` allowed, `/var/www/files-private` passed the prefix test. The path must now be the allowed directory itself or lie inside it (case-insensitive on Windows).
+
 ## [1.0.3] — 2026-12-18
 
 ### Changed

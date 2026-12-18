@@ -184,6 +184,7 @@ Visual Diff Merge offers four distinct usage modes, each requiring specific file
   - `url-compare.min.js`
 - **Description**: Enter URLs to fetch and compare content
 - **Example**: `diff-viewer/url-compare.html`
+- **Allowed URLs**: the server only fetches `http` and `https` URLs that resolve to public addresses. Local files (`file://`), PHP streams (`php://`, `data:`...) and private or reserved addresses (`localhost`, `10.x`, `192.168.x`, cloud metadata endpoints...) are refused, and each redirect is checked the same way. To compare pages on your own network, set `php.security.allowPrivateUrls` to `true`, never on a public site.
 
 Each mode uses a specific manager component to handle its unique workflow before initializing the core DiffViewer component.
 
@@ -211,7 +212,15 @@ Visual Diff Merge uses a PHP configuration file to control both server and clien
         'ignoreWhitespace' => false,  // Ignore whitespace in comparisons
         'ignoreCase' => false  // Ignore case in comparisons
     ],
-    // Security settings, path configurations, etc.
+    'security' => [
+        'csrfProtection' => true,
+        // The only directories the API reads or writes. Any file path sent by the
+        // browser outside these directories is refused. Empty = application root.
+        'allowedDirectories' => [],
+        // Let URL Compare reach private network addresses (default: false)
+        'allowPrivateUrls' => false
+    ],
+    // Path configurations, etc.
 ]
 ```
 

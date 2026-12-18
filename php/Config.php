@@ -32,7 +32,8 @@ class Config
             'security' => [
                 'csrfProtection' => true,
                 'salt' => '',
-                'allowedDirectories' => []
+                'allowedDirectories' => [],
+                'allowPrivateUrls' => false
             ],
             'paths' => [
                 'base' => ''

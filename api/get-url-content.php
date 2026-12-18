@@ -12,6 +12,7 @@
 require_once __DIR__ . '/../php/autoload-resilient.php';
 
 use VisualDiffMerge\Config;
+use VisualDiffMerge\Security;
 
 // Initialize config
 Config::init();
@@ -36,52 +37,21 @@ if (empty($url)) {
     exit;
 }
 
-// Basic URL validation
-if (!filter_var($url, FILTER_VALIDATE_URL)) {
-    echo json_encode([
-        'success' => false,
-        'error' => 'Invalid URL format'
-    ]);
-    exit;
-}
-
-// Configure context with proper User-Agent
-$context = stream_context_create([
-    'http' => [
-        'header' => 'User-Agent: Visual-Diff-Merge/1.0',
-        'timeout' => 15
-    ]
-]);
-
-// Attempt to fetch content from the URL
+// Fetch the URL: public http(s) only, no local files or php:// streams,
+// no private network addresses, every redirect checked (see Security::fetchRemoteUrl)
 try {
-    // Set custom error handler to catch warnings from file_get_contents
-    set_error_handler(function ($errstr) {
-        throw new Exception($errstr);
-    });
-
-    $content = file_get_contents($url, false, $context);
-
-    // Restore normal error handler
-    restore_error_handler();
-
-    if ($content === false) {
-        echo json_encode([
-            'success' => false,
-            'error' => 'Failed to fetch content from URL'
-        ]);
-        exit;
-    }
-
-    // Return the content
-    echo json_encode([
-        'success' => true,
-        'content' => $content,
-        'url' => $url
-    ]);
+    $content = Security::fetchRemoteUrl($url);
 } catch (Exception $e) {
     echo json_encode([
         'success' => false,
         'error' => 'Error fetching URL: ' . $e->getMessage()
     ]);
+    exit;
 }
+
+// Return the content
+echo json_encode([
+    'success' => true,
+    'content' => $content,
+    'url' => $url
+]);

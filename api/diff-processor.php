@@ -84,6 +84,50 @@ if (!isset($data['old']) || !isset($data['new'])) {
     exit;
 }
 
+// SECURITY: never read what the client points at without checking it first.
+// - A file path (server_path or path) must lie inside php.security.allowedDirectories.
+//   Host applications that map reference IDs to real paths before including this
+//   file (PHP CRUD Generator) already produce paths inside those directories.
+// - A URL fetched by the server must be public http(s) (see Security::checkRemoteUrl).
+// Checked before any is_file() call, which must not see a client stream wrapper.
+foreach (['old', 'new'] as $side) {
+    $refusal = null;
+
+    if (!is_array($data[$side])) {
+        $refusal = 'Invalid ' . $side . ' content information';
+    } elseif (($data[$side]['type'] ?? '') === 'file') {
+        foreach (['server_path', 'path'] as $key) {
+            if (
+                isset($data[$side][$key]) && $data[$side][$key] !== '' &&
+                !Security::isPathAllowed($data[$side][$key])
+            ) {
+                $refusal = Config::get(
+                    'javascript.translations.' . $userLang . '.accessDenied',
+                    'Access denied: Path is outside allowed directories'
+                );
+                break;
+            }
+        }
+    } elseif (($data[$side]['type'] ?? '') === 'url' && !empty($data[$side]['url'])) {
+        try {
+            Security::checkRemoteUrl($data[$side]['url']);
+        } catch (Exception $e) {
+            $refusal = 'URL refused: ' . $e->getMessage();
+        }
+    }
+
+    if ($refusal !== null) {
+        if ($debug) {
+            DebugLogger::log("Request refused", ['side' => $side, 'reason' => $refusal]);
+        }
+        echo json_encode([
+            'error' => $refusal,
+            'success' => false
+        ]);
+        exit;
+    }
+}
+
 try {
     // Determine file extension if provided
     if (isset($data['filepath'])) {
@@ -98,7 +142,7 @@ try {
     $oldContent = $newContent = null;
 
     // Get old content
-    if ($data['old']['type'] === 'file' && isset($data['old']['server_path']) && file_exists($data['old']['server_path'])) {
+    if ($data['old']['type'] === 'file' && isset($data['old']['server_path']) && is_file($data['old']['server_path'])) {
         $oldContent = file_get_contents($data['old']['server_path']);
         $oldFileName = basename($data['old']['server_path']);
     } elseif ($data['old']['type'] === 'url' && !empty($data['old']['url']) && empty($data['old']['content'])) {
@@ -111,7 +155,7 @@ try {
     }
 
     // Get new content
-    if ($data['new']['type'] === 'file' && isset($data['new']['server_path']) && file_exists($data['new']['server_path'])) {
+    if ($data['new']['type'] === 'file' && isset($data['new']['server_path']) && is_file($data['new']['server_path'])) {
         $newContent = file_get_contents($data['new']['server_path']);
         $newFileName = basename($data['new']['server_path']);
     } elseif ($data['new']['type'] === 'url' && !empty($data['new']['url']) && empty($data['new']['content'])) {
@@ -179,7 +223,7 @@ try {
     } elseif (
         $data['old']['type'] === 'file' && $data['new']['type'] === 'file' &&
         isset($data['old']['path']) && isset($data['new']['path']) &&
-        file_exists($data['old']['path']) && file_exists($data['new']['path'])
+        is_file($data['old']['path']) && is_file($data['new']['path'])
     ) {
         // Enable server save for file comparison
         $serverSaveEnabled = true;
@@ -223,76 +267,35 @@ try {
                 // Use provided content for comparison
                 $diffData = $diffViewer->compareContent($oldContent, $newContent, $fileExtension);
             }
-        } elseif ($data['old']['type'] === 'url' && empty($oldContent) && !empty($data['old']['url'])) {
-        // Handle a URL + content comparison (left side is URL)
+        } elseif (
+            ($data['old']['type'] === 'url' && empty($oldContent) && !empty($data['old']['url'])) ||
+            ($data['new']['type'] === 'url' && empty($newContent) && !empty($data['new']['url']))
+        ) {
+            // URL on one side, content on the other: fetch the URL (public http(s)
+            // only, already checked above), then compare as content
+            $urlSide = ($data['old']['type'] === 'url' && empty($oldContent) && !empty($data['old']['url'])) ? 'old' : 'new';
+            $url = $data[$urlSide]['url'];
+
             try {
-                // Use compareUrls with a modified approach for mixed content
-                $oldUrl = $data['old']['url'];
-                // Create a temporary data URL for the new content
-                $tempNewUrl = 'data:text/plain;base64,' . base64_encode($newContent);
-                $diffData = $diffViewer->compareUrls($oldUrl, $tempNewUrl, $fileExtension);
-            } catch (Exception $e) {
-                // If compareUrls fails, fall back to manual fetching
+                $urlContent = Security::fetchRemoteUrl($url);
+            } catch (Exception $urlError) {
                 if ($debug) {
-                    DebugLogger::log("Error using compareUrls, falling back to manual fetch: " . $e->getMessage());
+                    DebugLogger::log("Error fetching URL: " . $urlError->getMessage());
                 }
-
-                // Get content for the URL
-                try {
-                    $context = stream_context_create([
-                        'http' => [
-                            'timeout' => 10,
-                            'header' => 'User-Agent: Visual-Diff-Merge/1.0'
-                        ]
-                    ]);
-                    $oldContent = file_get_contents($data['old']['url'], false, $context);
-                    if ($oldContent === false) {
-                        throw new Exception("Failed to fetch content from URL");
-                    }
-                } catch (Exception $urlError) {
-                    if ($debug) {
-                        DebugLogger::log("Error fetching URL: " . $urlError->getMessage());
-                    }
-                    $oldContent = "// Error fetching content from URL: {$data['old']['url']}\n// {$urlError->getMessage()}";
-                }
-
-                $diffData = $diffViewer->compareContent($oldContent, $newContent, $fileExtension);
+                $urlContent = "// Error fetching content from URL: {$url}\n// {$urlError->getMessage()}";
             }
-        } elseif ($data['new']['type'] === 'url' && empty($newContent) && !empty($data['new']['url'])) {
-            // Handle a URL + content comparison (right side is URL)
-            try {
-                // Use compareUrls with a modified approach for mixed content
-                $newUrl = $data['new']['url'];
-                // Create a temporary data URL for the old content
-                $tempOldUrl = 'data:text/plain;base64,' . base64_encode($oldContent);
-                $diffData = $diffViewer->compareUrls($tempOldUrl, $newUrl, $fileExtension);
-            } catch (Exception $e) {
-                // If compareUrls fails, fall back to manual fetching
-                if ($debug) {
-                    DebugLogger::log("Error using compareUrls, falling back to manual fetch: " . $e->getMessage());
-                }
 
-                // Get content for the URL
-                try {
-                    $context = stream_context_create([
-                        'http' => [
-                            'timeout' => 10,
-                            'header' => 'User-Agent: Visual-Diff-Merge/1.0'
-                        ]
-                    ]);
-                    $newContent = file_get_contents($data['new']['url'], false, $context);
-                    if ($newContent === false) {
-                        throw new Exception("Failed to fetch content from URL");
-                    }
-                } catch (Exception $urlError) {
-                    if ($debug) {
-                        DebugLogger::log("Error fetching URL: " . $urlError->getMessage());
-                    }
-                    $newContent = "// Error fetching content from URL: {$data['new']['url']}\n// {$urlError->getMessage()}";
-                }
-
-                $diffData = $diffViewer->compareContent($oldContent, $newContent, $fileExtension);
+            if ($urlSide === 'old') {
+                $oldContent = $urlContent;
+            } else {
+                $newContent = $urlContent;
             }
+
+            if (empty($fileExtension)) {
+                $fileExtension = pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION);
+            }
+
+            $diffData = $diffViewer->compareContent($oldContent, $newContent, $fileExtension);
         } else {
             // Simple content comparison (standard case)
             $diffData = $diffViewer->compareContent($oldContent, $newContent, $fileExtension);

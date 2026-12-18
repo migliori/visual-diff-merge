@@ -208,26 +208,13 @@ class DiffViewer
      */
     private function fetchUrlContent(string $url): string
     {
-        // Configure context with proper User-Agent
-        $context = stream_context_create([
-            'http' => [
-                'header' => 'User-Agent: Visual-Diff-Merge/1.0'
-            ]
-        ]);
-
-        // Fetch content with error handling
+        // Only public http(s) URLs: no local files, no php:// or data: streams,
+        // no private network addresses (see Security::fetchRemoteUrl)
         try {
-            $content = file_get_contents($url, false, $context);
+            return Security::fetchRemoteUrl($url);
         } catch (\Exception $e) {
             throw new \Exception("Failed to fetch content from URL: $url - " . $e->getMessage());
         }
-
-        if ($content === false) {
-            $error = error_get_last();
-            throw new \Exception("Failed to fetch content from URL: $url - " . ($error['message'] ?? 'Unknown error'));
-        }
-
-        return $content;
     }
 
     /**

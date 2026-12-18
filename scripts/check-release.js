@@ -704,6 +704,20 @@ async function endToEnd (php, host, tmp) {
     const same = await json(direct, texts(OLD, OLD));
     expect(same.success === true && same.identical === true, 'deux textes identiques ne sont pas reconnus comme tels');
 
+    // Rien hors des dossiers autorisés, aucune URL locale : refus net, jamais de contenu
+    const outside = path.join(host, 'composer.json');
+    const refusedPath = await json(direct, post({ old: { type: 'file', server_path: outside }, new: { type: 'text', content: 'x' } }));
+    expect(refusedPath.success === false, 'un fichier hors des dossiers autorisés est lu (server_path)');
+    const refusedPair = await json(direct, post({
+      old: { type: 'file', path: outside, content: 'a' },
+      new: { type: 'file', path: outside, content: 'b' }
+    }));
+    expect(refusedPair.success === false, 'un fichier hors des dossiers autorisés est lu (path)');
+    const refusedFileUrl = await json(direct, post({ old: { type: 'url', url: 'file:///' + outside.replace(/\\/g, '/') }, new: { type: 'text', content: 'x' } }));
+    expect(refusedFileUrl.success === false, 'une URL file:// est lue par diff-processor.php');
+    const refusedLocalUrl = await json(`/vendor/${PACKAGE}/api/get-url-content.php?url=${encodeURIComponent(`${base}/composer.json`)}`);
+    expect(refusedLocalUrl.success === false, 'get-url-content.php lit une adresse locale');
+
     // 2. Parcours de PHP CRUD Generator : lister, comparer, lire, fusionner
     const config = await json('/vdm-api/endpoint-config.php');
     expect(config.apiBaseUrl === '/vdm-api/' && config.lang === 'en', 'les réglages de l\'application hôte ne sont pas transmis');
@@ -716,6 +730,11 @@ async function endToEnd (php, host, tmp) {
       new: { type: 'file', path: file.new_path, ref_id: file.new_ref_id }
     }));
     expectDiff(diff, 'comparaison de deux fichiers');
+    const relayedOutside = await json('/vdm-api/diff-processor.php', post({
+      old: { type: 'file', path: outside, ref_id: 'identifiant-inconnu', content: 'a' },
+      new: { type: 'file', path: file.new_path, ref_id: file.new_ref_id, content: 'b' }
+    }));
+    expect(relayedOutside.success === false, 'via l\'hôte, un fichier hors des dossiers autorisés est lu');
     expect(diff.serverSaveEnabled === true && diff.fileRefId && diff.oldFileRefId, 'l\'enregistrement de la fusion n\'est plus proposé');
     const content = await json(`/vdm-api/get-file-content.php?refId=${encodeURIComponent(diff.fileRefId)}`);
     expect(content.success === true && content.content === NEW, 'la lecture d\'un fichier ne renvoie pas son contenu');
