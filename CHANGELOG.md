@@ -5,7 +5,7 @@ All notable changes to the "visual-diff-merge" library will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.4] — Unreleased
+## [1.0.4] — 2026-12-18
 
 ### Security
 - **Arbitrary file read through `api/diff-processor.php`**: the endpoint read any file path sent by the browser (`old`/`new` → `server_path` and `path`) without checking `php.security.allowedDirectories`. Anyone able to reach the API, including on the public demo site, could read files readable by the web server. Every `server_path` and `path` of a `file` comparison is now checked with `Security::isPathAllowed()`, before any filesystem call; a path outside the allowed directories, or that uses a stream wrapper (`php://`, `phar://`, `file://`...), is refused with `{"success": false, "error": "Access denied: Path is outside allowed directories"}`. Host applications that turn reference IDs into real paths inside their allowed directories (such as PHP CRUD Generator) are not affected.
