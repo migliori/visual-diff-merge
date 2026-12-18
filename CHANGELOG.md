@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **"Unexpected token '<'" error when comparing files the beautifier does not support** (for example `.txt` files with very long lines): `DiffViewer::compareContent()` printed an HTML warning in front of the API's JSON response, so the browser could not parse it. Beautification is now only attempted for supported extensions (`js`, `css`, `html`, `php`, `json`), nothing is printed, and failures go to `DebugLogger` when debug mode is on. `wasBeautified` is now only `true` when beautification actually succeeded.
 - **Auto-detected `apiBaseUrl` broken on Windows** for sites served from the domain root: `dirname()` returned `\`, which gave `http://host\/api/`. Backslashes are now converted to `/`.
 
+### Removed
+- Twelve obsolete `dist/diff-viewer-src_*.js` files (and their source maps), left over from development builds. The production build no longer produces them and nothing loads them; the pages only use the minified `dist/*.min.js` and `dist/css/*.min.css` files.
+
 ### Documentation
 - The File Upload mode documentation (README, usage and architecture pages) now states that no file is stored on the server, that server-side saving is not available in this mode, that the size limit comes from `post_max_size`, and which file types are beautified.
 

@@ -47,3 +47,6 @@ robots.txt
 # Local tool settings
 .serena/
 .claude/settings.local.json
+
+# Chunks from development builds (npm run dev): not produced by the production build
+dist/diff-viewer-src_*
