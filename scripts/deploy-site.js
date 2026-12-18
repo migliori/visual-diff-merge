@@ -235,7 +235,10 @@ async function compare (server) {
   const extra = [...remote.keys()].filter((file) => !local.includes(file));
   const inVendor = (file) => top(file) === 'vendor';
   const vendor = [...added, ...changed, ...extra].some(inVendor);
+  const root = await server.run((ftp) => ftp.list(server.at('')));
+  const leftovers = SWAP.filter((name) => root.some((entry) => entry.name === name));
   const plan = {
+    leftovers,
     added: added.filter((file) => !inVendor(file)).sort(),
     changed: changed.filter((file) => !inVendor(file)).sort(),
     extra: extra.filter((file) => !inVendor(file)).sort(),
@@ -244,8 +247,8 @@ async function compare (server) {
     vendorAfter: local.filter(inVendor).length
   };
   const content = local.sort().map((file) => `${file} ${sha1(fs.readFileSync(path.join(STAGE, file)))}`);
-  plan.send = plan.added.length || plan.changed.length || vendor
-    ? sha1(JSON.stringify([plan.added, plan.changed, vendor, content])).slice(0, 10)
+  plan.send = plan.added.length || plan.changed.length || vendor || leftovers.length
+    ? sha1(JSON.stringify([plan.added, plan.changed, vendor, leftovers, content])).slice(0, 10)
     : null;
   plan.remove = plan.extra.length ? sha1(JSON.stringify(plan.extra)).slice(0, 10) : null;
   return plan;
@@ -261,6 +264,9 @@ function show (plan) {
   console.log(`\nDossier vendor : ${plan.vendor
     ? `remplacé en entier (${plan.vendorBefore} fichiers en ligne, ${plan.vendorAfter} dans le nouveau)`
     : 'identique, inchangé'}`);
+  if (plan.leftovers.length) {
+    console.log(`Restes d'un envoi interrompu, effacés à l'envoi : ${plan.leftovers.join(', ')}`);
+  }
   section('Fichiers en trop sur le serveur, conservés sauf accord de suppression', plan.extra);
   console.log(`\nEnvoi       : ${plan.send ? `--envoyer=${plan.send}` : 'rien à envoyer'}`);
   console.log(`Suppression : ${plan.remove ? `--supprimer=${plan.remove}` : 'rien à supprimer'}`);
@@ -281,13 +287,47 @@ async function replaceFile ({ run, at }, file) {
 
 // Envoi à côté, puis échange : le site n'utilise jamais un dossier vendor à moitié copié.
 // Chaque étape regarde d'abord l'état du serveur, pour pouvoir être reprise après une coupure.
-async function replaceVendor ({ run, at }) {
-  const has = async (ftp, name) => (await ftp.list(at(''))).some((entry) => entry.name === name);
-  const removeIfPresent = (name) => run(async (ftp) => {
-    if (await has(ftp, name)) {
-      await ftp.removeDir(at(name));
+const hasEntry = async (ftp, at, name) => (await ftp.list(at(''))).some((entry) => entry.name === name);
+
+// ftp.removeDir() échoue chez cet hébergeur : on liste tout, puis on supprime fichier par fichier.
+async function removeTree ({ run, at }, name) {
+  if (!(await run((ftp) => hasEntry(ftp, at, name)))) {
+    return;
+  }
+  const files = [];
+  const folders = [];
+  const visit = async (directory) => {
+    folders.push(directory);
+    for (const entry of await run((ftp) => ftp.list(at(directory)))) {
+      if (entry.name === '.' || entry.name === '..') {
+        continue;
+      }
+      const child = `${directory}/${entry.name}`;
+      if (entry.isDirectory) {
+        await visit(child);
+      } else {
+        files.push(child);
+      }
     }
-  });
+  };
+  await visit(name);
+  for (const file of files) {
+    await run((ftp) => ftp.remove(at(file), true));
+  }
+  for (const folder of folders.reverse()) {
+    await run(async (ftp) => {
+      const parent = await ftp.list(at(path.posix.dirname(folder) === '.' ? '' : path.posix.dirname(folder)));
+      if (parent.some((entry) => entry.name === path.posix.basename(folder))) {
+        await ftp.removeEmptyDir(at(folder));
+      }
+    });
+  }
+}
+
+async function replaceVendor (server) {
+  const { run, at } = server;
+  const has = (ftp, name) => hasEntry(ftp, at, name);
+  const removeIfPresent = (name) => removeTree(server, name);
 
   await run(async (ftp) => {
     if (!(await has(ftp, 'vendor')) && await has(ftp, 'vendor.old')) {
@@ -328,6 +368,9 @@ async function send (server, plan) {
   }
   for (const file of files.filter((name) => !SITE_FILES.includes(name))) {
     await replaceFile(server, file);
+  }
+  for (const name of SWAP) {
+    await removeTree(server, name);
   }
   console.log(`  ${files.length} fichiers envoyés`);
 }

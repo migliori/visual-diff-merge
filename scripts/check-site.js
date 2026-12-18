@@ -128,7 +128,8 @@ async function checkPages (base) {
 async function checkPrivate (base) {
   for (const page of PRIVATE) {
     const { status } = await fetch(base + page);
-    assert(status === 403 || status === 404, `${page} est accessible (code ${status})`);
+    // Toute adresse inconnue répond 500 à cause de la réécriture du .htaccess : seul un code d'erreur compte ici.
+    assert(status >= 400, `${page} est accessible (code ${status})`);
   }
 }
 
