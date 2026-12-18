@@ -381,7 +381,7 @@ return [
                         </tr>
                         <tr>
                             <td><code>javascript.apiEndpoint</code></td>
-                            <td>Base URL for API calls (legacy - use apiBaseUrl instead)</td>
+                            <td>Base URL for API calls, still used by the merge step. When your application serves the API through its own relay files (for example <code>/vdm-api/</code>), set it to the same value as <code>apiBaseUrl</code>: otherwise saving the merged file may call the package's own <code>api/</code> folder, which refuses the request.</td>
                             <td><code>null</code></td>
                         </tr>
                         <tr>

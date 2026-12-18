@@ -112,9 +112,6 @@ $wasBeautified = filter_var($_POST['wasBeautified'] ?? false, FILTER_VALIDATE_BO
 $mergeType = $_POST['mergeType'] ?? 'new'; // Default to 'new' for backward compatibility
 $targetType = $_POST['targetType'] ?? 'new'; // Default to 'new' for backward compatibility
 
-// Determine which directory to save the file (old or new location)
-$basePath = Config::getBasePath();
-
 // Beautify or minify the content if needed
 if ($wasBeautified) {
     // Extract file extension for proper formatting
@@ -259,7 +256,7 @@ if (count($results) === 1) {
  */
 function saveToPath($filePath, $content, $useSuffix = false)
 {
-    global $basePath, $currentLang;
+    global $currentLang;
 
     // Create directory if it doesn't exist
     $directory = dirname($filePath);
@@ -280,13 +277,6 @@ function saveToPath($filePath, $content, $useSuffix = false)
         // Save merged content
         $result = file_put_contents($savePath, $content);
 
-        // Get the relative path for the response
-        $relativeNewPath = str_replace(
-            str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $basePath) . DIRECTORY_SEPARATOR,
-            '',
-            $savePath
-        );
-
         if ($result !== false) {
             return [
                 'success' => true,
@@ -295,7 +285,8 @@ function saveToPath($filePath, $content, $useSuffix = false)
                     basename($savePath),
                     Config::get('javascript.translations.' . $currentLang . '.mergeAsNewDone', '%FILE% has been created successfully')
                 ),
-                'newFilePath' => $relativeNewPath
+                // File name only: never send the server path to the browser
+                'newFilePath' => basename($savePath)
             ];
         } else {
             return [

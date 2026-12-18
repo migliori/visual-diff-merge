@@ -56,10 +56,12 @@ export class MergeContentGenerator {
         // If no selections, return right side content
         if (Object.keys(selections).length === 0) {
             Debug.log('MergeContentGenerator: No selections, returning new content', null, 2);
-            return ChunkUtils.generateFileContent(this.chunkManager.newContent);
+            return this.withFinalNewline(ChunkUtils.generateFileContent(this.chunkManager.newContent), 'new');
         }
 
         const mergedLines = [];
+        // Side of the last line taken: its file decides the final line break
+        let lastSide = 'new';
 
         // Create a map of chunk lines by chunk ID for faster lookup
         const oldChunkLines = {};
@@ -101,6 +103,7 @@ export class MergeContentGenerator {
                         chunkLines.forEach(chunkLine => {
                             if (chunkLine.type === 'content') {
                                 mergedLines.push(chunkLine);
+                                lastSide = 'old';
                             }
                         });
                     } else {
@@ -109,6 +112,7 @@ export class MergeContentGenerator {
                         chunkLines.forEach(chunkLine => {
                             if (chunkLine.type === 'content') {
                                 mergedLines.push(chunkLine);
+                                lastSide = 'new';
                             }
                         });
                     }
@@ -119,6 +123,7 @@ export class MergeContentGenerator {
                 // This is common content (not part of any chunk)
                 if (line.type === 'content') {
                     mergedLines.push(line);
+                    lastSide = 'new';
                 }
             }
             // Skip lines that belong to chunks without selections
@@ -130,7 +135,9 @@ export class MergeContentGenerator {
             sampleLines: mergedLines.slice(0, 3).map(l => l.line?.substring(0, 50) + '...' || 'empty')
         }, 3);
 
-        const mergedContent = ChunkUtils.generateFileContent(mergedLines);
+        const mergedContent = mergedLines.length
+            ? this.withFinalNewline(ChunkUtils.generateFileContent(mergedLines), lastSide)
+            : '';
 
         Debug.log('MergeContentGenerator: Merge generation complete', {
             totalLines: mergedLines.length,
@@ -138,6 +145,17 @@ export class MergeContentGenerator {
         }, 2);
 
         return mergedContent;
+    }
+
+    /**
+     * Add the final line break when the file the last line comes from had one
+     * @param {string} content - Content built from the lines
+     * @param {string} side - 'old' or 'new'
+     * @returns {string} Content with its final line break restored
+     */
+    withFinalNewline(content, side) {
+        const endsWithNewline = this.chunkManager.endsWithNewline || {};
+        return endsWithNewline[side] && content !== '' ? `${content}\n` : content;
     }
 
     /**

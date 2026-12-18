@@ -833,9 +833,11 @@ var MergeContentGenerator = /*#__PURE__*/function () {
       // If no selections, return right side content
       if (Object.keys(selections).length === 0) {
         _utils_Debug__WEBPACK_IMPORTED_MODULE_1__/* .Debug */ .y.log('MergeContentGenerator: No selections, returning new content', null, 2);
-        return _utils_ChunkUtils__WEBPACK_IMPORTED_MODULE_0__/* .ChunkUtils */ .N.generateFileContent(this.chunkManager.newContent);
+        return this.withFinalNewline(_utils_ChunkUtils__WEBPACK_IMPORTED_MODULE_0__/* .ChunkUtils */ .N.generateFileContent(this.chunkManager.newContent), 'new');
       }
       var mergedLines = [];
+      // Side of the last line taken: its file decides the final line break
+      var lastSide = 'new';
 
       // Create a map of chunk lines by chunk ID for faster lookup
       var oldChunkLines = {};
@@ -879,6 +881,7 @@ var MergeContentGenerator = /*#__PURE__*/function () {
                 chunkLines.forEach(function (chunkLine) {
                   if (chunkLine.type === 'content') {
                     mergedLines.push(chunkLine);
+                    lastSide = 'old';
                   }
                 });
               } else {
@@ -887,6 +890,7 @@ var MergeContentGenerator = /*#__PURE__*/function () {
                 _chunkLines.forEach(function (chunkLine) {
                   if (chunkLine.type === 'content') {
                     mergedLines.push(chunkLine);
+                    lastSide = 'new';
                   }
                 });
               }
@@ -897,6 +901,7 @@ var MergeContentGenerator = /*#__PURE__*/function () {
             // This is common content (not part of any chunk)
             if (line.type === 'content') {
               mergedLines.push(line);
+              lastSide = 'new';
             }
           }
           // Skip lines that belong to chunks without selections
@@ -914,12 +919,25 @@ var MergeContentGenerator = /*#__PURE__*/function () {
           return ((_l$line = l.line) === null || _l$line === void 0 ? void 0 : _l$line.substring(0, 50)) + '...' || 0;
         })
       }, 3);
-      var mergedContent = _utils_ChunkUtils__WEBPACK_IMPORTED_MODULE_0__/* .ChunkUtils */ .N.generateFileContent(mergedLines);
+      var mergedContent = mergedLines.length ? this.withFinalNewline(_utils_ChunkUtils__WEBPACK_IMPORTED_MODULE_0__/* .ChunkUtils */ .N.generateFileContent(mergedLines), lastSide) : '';
       _utils_Debug__WEBPACK_IMPORTED_MODULE_1__/* .Debug */ .y.log('MergeContentGenerator: Merge generation complete', {
         totalLines: mergedLines.length,
         contentLength: mergedContent.length
       }, 2);
       return mergedContent;
+    }
+
+    /**
+     * Add the final line break when the file the last line comes from had one
+     * @param {string} content - Content built from the lines
+     * @param {string} side - 'old' or 'new'
+     * @returns {string} Content with its final line break restored
+     */
+  }, {
+    key: "withFinalNewline",
+    value: function withFinalNewline(content, side) {
+      var endsWithNewline = this.chunkManager.endsWithNewline || {};
+      return endsWithNewline[side] && content !== '' ? "".concat(content, "\n") : content;
     }
 
     /**

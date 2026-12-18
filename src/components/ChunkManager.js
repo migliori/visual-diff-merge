@@ -56,6 +56,12 @@ export class ChunkManager {
         this.oldContent = diffData.old || [];
         this.newContent = diffData.new || [];
 
+        // Final line break of each file (sent by the server since 1.0.5)
+        this.endsWithNewline = {
+            old: diffData.oldEndsWithNewline === true,
+            new: diffData.newEndsWithNewline === true
+        };
+
         // Track chunk count for performance metrics
         this._performanceMetrics.chunkCount = this.chunks.length;
 

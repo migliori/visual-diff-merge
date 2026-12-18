@@ -74,11 +74,12 @@ class DiffViewer
         $newContent = file_get_contents($newFilePath);
 
         if ($oldContent === false) {
-            throw new \Exception("Unable to read old file: $oldFilePath");
+            // File name only: this message can reach the browser
+            throw new \Exception('Unable to read old file: ' . basename($oldFilePath));
         }
 
         if ($newContent === false) {
-            throw new \Exception("Unable to read new file: $newFilePath");
+            throw new \Exception('Unable to read new file: ' . basename($newFilePath));
         }
 
         // Get file extension from new file path
@@ -159,6 +160,10 @@ class DiffViewer
         // Process the diff into a structured format
         $this->diffData = $this->processDiff($diff);
         $this->diffData['wasBeautified'] = $wasBeautified;
+
+        // The line arrays lose the final line break: keep it so a merge can restore it
+        $this->diffData['oldEndsWithNewline'] = substr($oldContent, -1) === "\n";
+        $this->diffData['newEndsWithNewline'] = substr($newContent, -1) === "\n";
         $this->diffData['serverSaveEnabled'] = $this->config['serverSaveEnabled'];
         $this->diffData['serverPath'] = $this->config['serverPath'];
 
@@ -615,34 +620,51 @@ class DiffViewer
         }
 
         $mergedLines = [];
+        // Side of the last line taken: its file decides the final line break
+        $lastSide = 'new';
 
-        // Process chunks in order
-        foreach ($this->diffData['chunks'] as $chunk) {
-            $chunkId = $chunk['id'];
-            $selectedSide = $selections[$chunkId] ?? null;
-
-            if ($chunk['type'] === 'context' || $selectedSide === null) {
-                // For unchanged chunks or chunks without selection, use new content
-                $chunkLines = array_filter($this->diffData['new'], function ($line) use ($chunkId) {
-                    return $line['chunkId'] === $chunkId && $line['type'] === 'content';
-                });
-
-                foreach ($chunkLines as $line) {
-                    $mergedLines[] = $line['line'];
+        // Lines of each changed chunk, by side
+        $chunkLines = ['old' => [], 'new' => []];
+        foreach (['old', 'new'] as $side) {
+            foreach ($this->diffData[$side] as $line) {
+                if (isset($line['chunkId'])) {
+                    $chunkLines[$side][$line['chunkId']][] = $line;
                 }
-            } else { // Use selected side for changed chunks
-                $sourceSide = $selectedSide === 'left' ? 'old' : 'new';
-                $chunkLines = array_filter($this->diffData[$sourceSide], function ($line) use ($chunkId) {
-                    return $line['chunkId'] === $chunkId && $line['type'] === 'content';
-                });
+            }
+        }
 
-                foreach ($chunkLines as $line) {
+        // Walk the new file: common lines as they are, each chunk once from the selected side
+        // (the new side when nothing is selected)
+        $doneChunks = [];
+        foreach ($this->diffData['new'] as $line) {
+            $chunkId = $line['chunkId'] ?? null;
+
+            if ($chunkId === null) {
+                if ($line['type'] === 'content') {
                     $mergedLines[] = $line['line'];
+                    $lastSide = 'new';
+                }
+                continue;
+            }
+
+            if (isset($doneChunks[$chunkId])) {
+                continue;
+            }
+            $doneChunks[$chunkId] = true;
+
+            $side = ($selections[$chunkId] ?? null) === 'left' ? 'old' : 'new';
+            foreach ($chunkLines[$side][$chunkId] ?? [] as $chunkLine) {
+                if ($chunkLine['type'] === 'content') {
+                    $mergedLines[] = $chunkLine['line'];
+                    $lastSide = $side;
                 }
             }
         }
 
         $mergedContent = implode("\n", $mergedLines);
+        if ($mergedLines && !empty($this->diffData[$lastSide . 'EndsWithNewline'])) {
+            $mergedContent .= "\n";
+        }
 
         // Remove Git-style markers from the final content
         $mergedContent = preg_replace('/^\\\\ No newline at end of file$/m', '', $mergedContent);

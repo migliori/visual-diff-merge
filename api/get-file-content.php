@@ -86,5 +86,8 @@ if (isset($fileContent['error'])) {
     $fileContent['success'] = true;
 }
 
+// Never send the server path to the browser: file name only
+$fileContent['path'] = basename($filePath);
+
 // Return the content
 echo json_encode($fileContent);

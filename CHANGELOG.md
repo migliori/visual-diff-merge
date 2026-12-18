@@ -5,6 +5,18 @@ All notable changes to the "visual-diff-merge" library will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] — 2026-12-18
+
+### Security
+- **Server paths sent to the browser**: `api/get-file-content.php` returned the absolute path of the file in `path`, and `api/ajax-diff-merge.php` returned the absolute path of a new `-merged` file in `newFilePath` (and in each entry of `results`). Both now contain the file name only. The bundled JavaScript does not read these fields. The "Unable to read old/new file" messages of `DiffViewer::compareFiles()`, which `api/diff-processor.php` can return, and the "File not found" message of `FileBrowser::getFileContent()` also give the file name only.
+
+### Fixed
+- **The merged file lost its final line break**: both files ended with a line break, the merged file did not. `DiffViewer::compareContent()` now adds `oldEndsWithNewline` and `newEndsWithNewline` to the diff data, and the merge (`src/components/chunks/MergeContentGenerator.js`) ends the file like the file its last line comes from. Windows line endings (CRLF) are kept.
+- **`DiffViewer::generateMergedContent()`** (PHP) left out the lines common to both files and raised "Undefined array key chunkId" warnings. It now builds the merged content like the JavaScript merge, final line break included. The bundled pages do not call it.
+
+### Documentation
+- Installation page: `javascript.apiEndpoint` is no longer described as legacy. The merge step still uses it: an application that serves the API through its own relay files must set it to the same value as `apiBaseUrl`.
+
 ## [1.0.4] — 2026-12-18
 
 ### Security

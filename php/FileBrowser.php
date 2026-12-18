@@ -180,7 +180,7 @@ class FileBrowser
         if (!file_exists($filePath)) {
             return [
                 'type' => 'error',
-                'content' => 'File not found: ' . $filePath,
+                'content' => 'File not found: ' . basename($filePath),
                 'path' => $filePath,
                 'filename' => basename($filePath)
             ];
