@@ -207,8 +207,19 @@ export class DiffConfigManager {
             }
         });
 
+        // Language settings: the server response sends them nested in `config`.
+        // Keep them at root level (where the TranslationManager of the diff-viewer
+        // bundle reads them), falling back to the values already loaded.
+        const languageValues = {};
+        ['lang', 'translations'].forEach(prop => {
+            const value = config[prop] ?? config.config?.[prop] ?? window.diffConfig?.[prop];
+            if (value !== undefined && value !== null) {
+                languageValues[prop] = value;
+            }
+        });
+
         // Set the new config
-        window.diffConfig = { ...config };
+        window.diffConfig = { ...config, ...languageValues };
 
         // Restore preserved values (they take precedence over server values)
         Object.entries(preservedValues).forEach(([key, value]) => {

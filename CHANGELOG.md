@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Local file read and server-side request forgery (SSRF) through URL comparisons**: `api/get-url-content.php` accepted `file://` URLs, and the URL modes of `api/diff-processor.php` (`DiffViewer::compareUrls()`) accepted any stream. Both now go through the new `Security::fetchRemoteUrl()`: `http` and `https` only, no credentials in the URL, every address of the host must be public (private, loopback, link-local, carrier-grade NAT, multicast and reserved ranges are refused, IPv4 and IPv6), the request is sent to the address that was checked, redirects are followed by hand and each one is checked again (5 at most), and responses are limited to 10 MB. Set the new `php.security.allowPrivateUrls` option to `true` to compare pages on a private network. The URL + text mode no longer builds `data:` URLs internally.
 - **`Security::isPathAllowed()` accepted sibling directories**: with `/var/www/files` allowed, `/var/www/files-private` passed the prefix test. The path must now be the allowed directory itself or lie inside it (case-insensitive on Windows).
 
+### Fixed
+- **Raw translation keys in the Text Compare, URL Compare and File Upload modes**: after a comparison, buttons and dialogs showed `checkAll`, `unresolvedConflicts`, `continueResolving`, `mergeAnyway`... instead of their labels. `DiffConfigManager.setDiffConfigSafe()` (`src/utils/DiffConfigManager.js`) replaced `window.diffConfig` with the API response, which carries `lang` and `translations` only inside `config`, so the viewer (a separate bundle, with its own `TranslationManager`) found no translations. `lang` and `translations` are now kept at root level, taken from the response or else from the values already loaded. The File Browser mode was not affected.
+
 ## [1.0.3] — 2026-12-18
 
 ### Changed

@@ -2554,14 +2554,26 @@ var DiffConfigManager = /*#__PURE__*/function () {
         }
       });
 
+      // Language settings: the server response sends them nested in `config`.
+      // Keep them at root level (where the TranslationManager of the diff-viewer
+      // bundle reads them), falling back to the values already loaded.
+      var languageValues = {};
+      ['lang', 'translations'].forEach(function (prop) {
+        var _ref, _config$prop, _config$config, _window$diffConfig3;
+        var value = (_ref = (_config$prop = config[prop]) !== null && _config$prop !== void 0 ? _config$prop : (_config$config = config.config) === null || _config$config === void 0 ? void 0 : _config$config[prop]) !== null && _ref !== void 0 ? _ref : (_window$diffConfig3 = window.diffConfig) === null || _window$diffConfig3 === void 0 ? void 0 : _window$diffConfig3[prop];
+        if (value !== undefined && value !== null) {
+          languageValues[prop] = value;
+        }
+      });
+
       // Set the new config
-      window.diffConfig = DiffConfigManager_objectSpread({}, config);
+      window.diffConfig = DiffConfigManager_objectSpread(DiffConfigManager_objectSpread({}, config), languageValues);
 
       // Restore preserved values (they take precedence over server values)
-      Object.entries(preservedValues).forEach(function (_ref) {
-        var _ref2 = DiffConfigManager_slicedToArray(_ref, 2),
-          key = _ref2[0],
-          value = _ref2[1];
+      Object.entries(preservedValues).forEach(function (_ref2) {
+        var _ref3 = DiffConfigManager_slicedToArray(_ref2, 2),
+          key = _ref3[0],
+          value = _ref3[1];
         window.diffConfig[key] = value;
         Debug.log("DiffConfigManager: Restored critical runtime property ".concat(key), value, 3);
       });
